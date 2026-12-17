@@ -1,0 +1,3 @@
+[s3] sanity: full model in both slots 0.882754337727, registered 0.882754337727, diff 0.00e+00
+[s3] trained 2033s; fold sizes [370, 347]
+[s3] done 2375s

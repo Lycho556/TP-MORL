@@ -68,3 +68,4 @@
 [2026-12-17 16:27:24] OK learn V2_metro seed 2 (36 min)
 [2026-12-17 16:27:33] OK learn V2_metro seed 0 (36 min)
 [2026-12-17 16:27:38] OK learn V2_metro seed 4 (36 min)
+[2026-12-17 16:30:32] OK holdout seed 3 (39 min)
