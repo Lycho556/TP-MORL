@@ -21,3 +21,4 @@ SELECTED: {'version': 'V3_both', 'kappa': 4.0, 'metro_mix': 1, 'rule': 'conserva
 [2026-12-17 14:31:32] OK formal V3_both seed 0 (36 min)
 [2026-12-17 14:32:16] OK formal V3_both seed 2 (37 min)
 [2026-12-17 14:32:31] OK formal V3_both seed 4 (37 min)
+[2026-12-17 14:32:49] OK formal V3_both seed 3 (37 min)
