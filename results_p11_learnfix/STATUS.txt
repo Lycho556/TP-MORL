@@ -8,3 +8,4 @@
 [2026-12-17 13:23:50] stage 1: pilot, four versions, seed 0, validation only
 [2026-12-17 13:42:05] OK pilot V1_wait seed 0 (18 min)
 [2026-12-17 13:42:54] OK pilot V0_current seed 0 (19 min)
+[2026-12-17 13:51:54] OK pilot V2_metro seed 0 (28 min)
