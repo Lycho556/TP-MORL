@@ -2,3 +2,4 @@
   sklearn 1.7.2 numpy 2.2.6 pandas 2.3.3
 [2026-12-17 13:16:23] stage 1: pilot, four versions, seed 0, validation only
 [2026-12-17 13:22:40] FAIL pilot V0_current seed 0 (6 min)
+[2026-12-17 13:23:42] FAIL pilot V1_wait seed 0 (0 min)
