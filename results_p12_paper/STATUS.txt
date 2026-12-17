@@ -74,3 +74,4 @@
 [2026-12-17 16:31:13] OK holdout seed 0 (40 min)
 [2026-12-17 16:32:32] OK learn V3_both seed 0 (41 min)
 [2026-12-17 16:33:10] OK learn V3_both seed 4 (42 min)
+[2026-12-17 16:33:29] OK learn V3_both seed 1 (42 min)
