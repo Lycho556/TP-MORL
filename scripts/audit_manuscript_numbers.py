@@ -401,6 +401,41 @@ _OV = _OV[~_OV.a.isin(["rl_seed0", "reference"]) & ~_OV.b.isin(["rl_seed0", "ref
 _ovm = _OV.groupby(["a", "b"])[["common", "same_year"]].mean()
 chk("R30 overlap", f"share {_ovm.common.min():.0f} to {_ovm.common.max():.0f} of their 75\nunits on average over the listing draws, but initiate only {_ovm.same_year.min():.0f} to {_ovm.same_year.max():.0f} of")
 
+# ---- P9 (rev40): target uses (main text Table A1) and value by target use (Table S30, Section 5.2)
+_CT = pd.read_csv(R + "results_p9_usevalue/channel_table.csv").set_index("channel")
+for _c in [1, 2, 3, 5]:
+    _r = _CT.loc[_c]
+    chkre(f"A1 P{_c}", rf"P{_c} [^&]+ & [^&]+ & [^&]+ & [^&]+ & {_r.far:.2f} \([^)]*\) & {int(_r.units)} & {_r.floor_share:.3f} \\\\",
+          f"P{_c} ... & {_r.far:.2f} (...) & {int(_r.units)} & {_r.floor_share:.3f}")
+_US = pd.read_csv(R + "results_p9_usevalue/rules_summary.csv").set_index(["wset", "variant"])
+_K9 = [("W0", "none"), ("W1", "none"), ("W2", "none"), ("W1", "p1station"), ("W1", "p5res")]
+_row9 = lambda lab, vals: "\\quad " + lab + " & " + " & ".join(vals) + " \\\\"
+for _lab, _col in [("Persistence greedy", "main_persistence"), ("Ranking on announced plans", "main_rank_announced"),
+                   ("Trajectory-informed greedy", "main_trajectory"), ("Rolling horizon, full", "main_rh_full"),
+                   ("Value of information", "main_info"), ("Value of coordination", "main_coord"),
+                   ("Value of information", "metro_info"), ("Value of coordination", "metro_coord")]:
+    chk(f"S30 {_col}", _row9(_lab, [f3(_US.loc[k][_col]) for k in _K9]))
+chk("S30 cmi", _row9("Coordination minus information", [f"${_US.loc[k].test_cmi:+.3f}$" for k in _K9]))
+chk("S30 ci", _row9("95\\% $t$-interval", [f"${_US.loc[k].test_cmi_lo:+.3f}$ to ${_US.loc[k].test_cmi_hi:+.3f}$" for k in _K9]))
+chk("S30 n", _row9("Draws with coordination $>$ information", [f"{int(_US.loc[k].test_n_coord_gt_info)} of 10" for k in _K9]))
+_w1, _v2 = _US.loc[("W1", "none")], _US.loc[("W1", "p5res")]
+chk("P9 main text", f"Coordination then outweighs information on the main field ({f3(_w1.main_coord)} against {f3(_w1.main_info)}) and in all ten test draws (coordination minus information ${_w1.test_cmi:+.3f}$, 95\\% $t$-interval ${_w1.test_cmi_lo:+.3f}$ to ${_w1.test_cmi_hi:+.3f}$)")
+chk("P9 p5 text", f"({f3(_v2.main_info)} against {f3(_v2.main_coord)}; Supplementary Table~\\ref{{tab:usevalue}})")
+chk("S15 text", f"On the main field the value of information falls to {f3(_w1.main_info)} and that of coordination rises to {f3(_w1.main_coord)}; on the test draws coordination exceeds information in all ten draws, by {_w1.test_cmi:.3f} on average (95\\% $t$-interval {_w1.test_cmi_lo:.3f} to {_w1.test_cmi_hi:.3f})")
+_CC = pd.read_csv(R + "results_p9_usevalue/concentration.csv")
+_CC = _CC[_CC.get("variant", "none") == "none"].set_index("wset")   # E1 added variant rows
+chk("P9 conc text", f"units hold {_CC.loc['W1', 'top75_share']:.2f} of the best-year value, against {_CC.loc['W0', 'top75_share']:.2f} with equal values.")
+chk("S15 conc", f"({int(_CC.loc['W1', 'ref_P2'])} and {int(_CC.loc['W1', 'ref_P3'])} of 75), and the 75 most valuable units hold {_CC.loc['W1', 'top75_share']:.3f}")
+assert _US.prop1_all.all() and _w1.Q1 == "REVERSED" and _US.loc[("W0", "none")].Q1 == "HOLDS" and _v2.Q1 == "HOLDS"
+assert all(int(_CC.loc["W1", c]) == 0 for c in ["ref_P1", "ref_P5"])
+_LS = pd.read_csv(R + "results_p9_usevalue/learned_summary.csv").set_index("field")
+for _lab, _k in [("Test draws 1--10 (listing draw 7)", "test"), ("Main field (six listing draws)", "main"), ("Metro field (six listing draws)", "metro")]:
+    _x = _LS.loc[_k]
+    chk(f"S31 {_k}", f"{_lab} & {f3(_x.learned)} & {f3(_x['rank'])} & {f3(_x.traj)} & ${_x['diff']:+.3f}$ & ${_x.lo:+.3f}$ to ${_x.hi:+.3f}$ & {int(_x.runs_above)} of {int(_x.runs)} \\\\")
+_lt = _LS.loc["test"]
+chk("P9 learned text", f"test draws (${_lt['diff']:+.3f}$, 95\\% $t$-interval ${_lt.lo:+.3f}$ to ${_lt.hi:+.3f}$), because ranking on announced plans already comes within {_lt.traj - _lt['rank']:.3f} of trajectory-informed greedy")
+assert _lt.Q4 == "NO GAIN"
+
 bad = [c for c in checks if not c[2]]
 print(f"{len(checks)} checks, {len(bad)} not found")
 for n, s, _ in bad: print("  MISSING:", n, "->", s[:170])

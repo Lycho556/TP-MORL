@@ -5,6 +5,10 @@ import re, sys
 src, aux, out = sys.argv[1:4]
 t = open(src, encoding="utf-8").read()
 L = dict(re.findall(r"\\newlabel\{([^}]+)\}\{\{([^}]*)\}", open(aux, encoding="utf-8").read()))
+import os
+_sl = os.path.join(os.path.dirname(os.path.abspath(src)), "supp_labels.tex")
+if os.path.exists(_sl):  # labels of the supplementary material (Sections/Tables S1-S6)
+    L.update(re.findall(r"\\newlabel\{([^}]+)\}\{\{([^}]*)\}", open(_sl, encoding="utf-8").read()))
 body = t[t.index("\\begin{document}") + len("\\begin{document}"):t.index("\\end{document}")]
 body = re.sub(r"(?<!\\)%.*", "", body)                      # strip comments
 # front matter
@@ -59,6 +63,27 @@ def tab(m):
         return "\\begin{tabular}{" + "l" * n + "}"
     return re.sub(r"\\begin\{tabular\}\{((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\}", spec, s)
 body = re.sub(r"\\begin\{table\}.*?\\end\{table\}", tab, body, flags=re.S)
+# algorithm box: caption as a bold numbered line, content kept
+def alg(m):
+    s = m.group(0)
+    lab = re.search(r"\\label\{([^}]+)\}", s)
+    j = s.find("\\caption{"); k = j + 9; depth = 1
+    while depth:
+        depth += {"{": 1, "}": -1}.get(s[k], 0); k += 1
+    cap = s[j + 9:k - 1]
+    num = L[lab.group(1)] if lab else ""
+    inner = s[k:]
+    inner = re.sub(r"\\begin\{algorithm\}(\[[^]]*\])?|\\end\{algorithm\}|\\label\{[^}]+\}|\\small", "", inner)
+    return "\n\n\\noindent\\textbf{Algorithm " + num + ".} " + cap + "\n\n" + inner + "\n\n"
+body = re.sub(r"\\begin\{algorithm\}.*?\\end\{algorithm\}", alg, body, flags=re.S)
+# propositions: bold numbered label, italic statement (numbered in order of appearance)
+_pn = [0]
+def prop(m):
+    _pn[0] += 1
+    inner = re.sub(r"\\label\{[^}]+\}", "", m.group(1)).strip()
+    return f"\n\n\\textbf{{Proposition {_pn[0]}.}} \\emph{{{inner}}}\n\n"
+body = re.sub(r"\\begin\{proposition\}(.*?)\\end\{proposition\}", prop, body, flags=re.S)
+body = body.replace("Proposition~\\ref{prop:separable}", "Proposition 1")
 # equation numbers
 def eqlab(m):
     k = m.group(1)
@@ -67,6 +92,8 @@ body = re.sub(r"\\label\{(eq:[^}]+)\}", eqlab, body)
 body = re.sub(r"\\begin\{equation\}", r"\\begin{equation*}", body)
 body = re.sub(r"\\end\{equation\}", r"\\end{equation*}", body)
 body = body.replace("\\begin{align}", "\\begin{align*}").replace("\\end{align}", "\\end{align*}")
+# move "\qquad (n)" out of the math into a marker paragraph (post-processing right-aligns it)
+body = re.sub(r"\\qquad \((\d+)\)\s*\n\\end\{(equation\*|align\*)\}", r"\n\\end{\2}\n\nEQNUMBER-\1-\n\n", body)
 # cross references
 body = re.sub(r"\\eqref\{([^}]+)\}", lambda m: "(" + L.get(m.group(1), "??") + ")", body)
 body = re.sub(r"\\ref\{([^}]+)\}", lambda m: L.get(m.group(1), "??"), body)
