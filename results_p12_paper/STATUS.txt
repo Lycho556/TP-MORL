@@ -44,3 +44,4 @@
 [2026-12-17 16:16:13] OK learn V0_current seed 1 (25 min)
 [2026-12-17 16:17:11] OK learn V1_wait seed 0 (26 min)
 [2026-12-17 16:17:15] OK learn V0_current seed 4 (26 min)
+[2026-12-17 16:17:18] OK learn V1_wait seed 4 (26 min)
