@@ -48,3 +48,5 @@
 [2026-12-17 16:17:25] OK learn V1_wait seed 3 (26 min)
 [2026-12-17 16:17:29] OK learn V1_wait seed 1 (26 min)
 [2026-12-17 16:17:30] OK learn V1_wait seed 2 (26 min)
+[2026-12-17 16:17:38] OK rules p8_cell_rep_t18 (6 min)
+[2026-12-17 16:17:39] OK learn V0_current seed 0 (26 min)
