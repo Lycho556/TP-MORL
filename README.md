@@ -29,7 +29,7 @@ data/
       tables/             制度事件表 + pSO 的 UUM / CM / CCM 矩阵
       temporal_v0/ reward_v0/ rl_v0/ scale_v2/   时序标定、奖励与尺度（src 读取）
       metro/              地铁 6 号线、6 号线支线、13 号线北延站点与单元距离（P1，来源 OSM）
-docs/                     方案、设计依据、数据评估文档（P1服务器说明.md 为当前服务器说明）
+docs/                     方案、设计依据、数据评估文档（P11服务器说明.md 为当前服务器说明）
 src/tpmorl/               环境（env/、rl/）、目标（objectives/）、评价（eval/）
 scripts/                  现役实验脚本：exp_temporal_gate / exp_fqi_local / exp_prescreen_ablation /
                           exp_field_sensitivity / exp_rho_sweep / exp_timing_world / export_schedules /
@@ -40,6 +40,7 @@ results_det/ results_figures/ results_fqi/ results_ablation*/ results_field_sens
 results_rho*/ results_p1/ results_p2/ 论文用到的结果
 refs/                     参考文献与竞品材料
 启动实验_P1服务器.sh       P1 服务器作业（见 docs/P1服务器说明.md）
+启动实验_P11服务器.sh      P11 学习修正两处微调（试点、选版本、正式测试一键跑完，见 docs/P11服务器说明.md）
 _archive/2026-10-02/      过期内容归档（旧版本结果、脚本、文档、数据输出），见其中 ARCHIVE_INDEX.md
 ```
 

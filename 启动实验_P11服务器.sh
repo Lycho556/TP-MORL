@@ -18,7 +18,8 @@
 # Usage:   git pull && bash 启动实验_P11服务器.sh
 # Options (environment variables)
 #   PY=python      interpreter (numpy pandas scipy scikit-learn joblib)
-#   NPROC=<n>      parallel jobs (default: min(cores-1, free GB / 3, 5)); each job ~2-3 GB
+#   NPROC=<n>      parallel jobs (default: min(cores-1, free GB / 4, 5)); each job about 2-3 GB
+#                  (the log of every job ends with its peak memory)
 #   STAGE=all      all | pilot | formal (formal = stages 3-4, needs SELECTION.json)
 #   FORCE=1        rerun jobs whose log already says "done in"
 #   AUTO_PUSH=0    leave git untouched
@@ -40,7 +41,7 @@ fi
 if [ -z "${NPROC:-}" ]; then
   cores=$( (nproc || getconf _NPROCESSORS_ONLN) 2>/dev/null || echo 2)
   memgb=$(awk '/MemAvailable/ {print int($2/1048576)}' /proc/meminfo 2>/dev/null || echo 8)
-  NPROC=$(( cores - 1 )); m=$(( memgb / 3 )); [ $m -lt $NPROC ] && NPROC=$m
+  NPROC=$(( cores - 1 )); m=$(( memgb / 4 )); [ $m -lt $NPROC ] && NPROC=$m
   [ $NPROC -gt 5 ] && NPROC=5; [ $NPROC -lt 1 ] && NPROC=1
 fi
 mkdir -p "$OUT"
@@ -111,6 +112,17 @@ if [ "$AUTO_PUSH" = 1 ] && ! command -v flock >/dev/null 2>&1; then
 fi
 "$PY" -c "import sklearn, numpy, pandas, scipy; print('  sklearn', sklearn.__version__, 'numpy', numpy.__version__, 'pandas', pandas.__version__)" \
   | tee -a "$OUT/STATUS.txt"
+# torch is imported at load time by scripts/exp_temporal_gate.py but never called on this path; without
+# torch, use the same import-only stub as the local runs (any real call raises, so nothing is silent)
+if ! "$PY" -c "import torch" >/dev/null 2>&1; then
+  mkdir -p .cache/torch_stub/torch
+  printf '%s\n' 'from . import nn' 'def _no(*a, **k): raise RuntimeError("torch stub: real torch is not installed")' \
+    'def __getattr__(name): return _no' > .cache/torch_stub/torch/__init__.py
+  printf '%s\n' 'class Module:' '    def __init__(self, *a, **k): raise RuntimeError("torch stub")' \
+    'def __getattr__(name):' '    def _no(*a, **k): raise RuntimeError("torch stub")' '    return _no' > .cache/torch_stub/torch/nn.py
+  export PYTHONPATH=$PYTHONPATH:$(pwd)/.cache/torch_stub
+  log "torch not installed: import-only stub used (as in the local runs)"
+fi
 # scenario files are written once, before the parallel jobs start
 "$PY" -c "import sys; sys.path.insert(0, 'scripts'); import p11_learnfix as L; [L.metro_scenario(s) for s, f in L.TRAIN_METRO + L.VALID_METRO]"
 

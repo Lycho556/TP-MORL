@@ -136,6 +136,9 @@ def run(a):
                       kind=kind, scen=scen, listing=ls, rule=k, ratio=v) for k, v in res.items()]
         print(f"  {kind} {scen} ls{ls}: " + " ".join(f"{k} {v:.3f}" for k, v in res.items()), flush=True)
     pd.DataFrame(rows).to_csv(os.path.join(a.out, f"{a.mode}_{a.version}_s{a.seed}.csv"), index=False)
+    import resource
+    rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    print(f"peak memory {rss / 2**20 if sys.platform == 'darwin' else rss / 1024:.0f} MB", flush=True)
     print(f"[{a.mode} {a.version} s{a.seed}] done in {time.time()-t0:.0f}s", flush=True)
 
 
