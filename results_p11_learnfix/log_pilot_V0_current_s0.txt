@@ -1,0 +1,23 @@
+[pilot V0_current s0] trained (627s)
+  cluster 201 ls7: rank_announced 0.833 learned 0.871 conservative_0.05 0.878 conservative_0.15 0.880
+  cluster 202 ls7: rank_announced 0.832 learned 0.885 conservative_0.05 0.885 conservative_0.15 0.850
+  cluster 203 ls7: rank_announced 0.728 learned 0.775 conservative_0.05 0.777 conservative_0.15 0.785
+  cluster 204 ls7: rank_announced 0.816 learned 0.864 conservative_0.05 0.862 conservative_0.15 0.862
+  cluster 205 ls7: rank_announced 0.783 learned 0.827 conservative_0.05 0.837 conservative_0.15 0.826
+  cluster 206 ls7: rank_announced 0.759 learned 0.801 conservative_0.05 0.798 conservative_0.15 0.811
+  cluster 207 ls7: rank_announced 0.798 learned 0.799 conservative_0.05 0.792 conservative_0.15 0.794
+  cluster 208 ls7: rank_announced 0.810 learned 0.820 conservative_0.05 0.825 conservative_0.15 0.820
+  cluster 209 ls7: rank_announced 0.831 learned 0.859 conservative_0.05 0.851 conservative_0.15 0.860
+  cluster 210 ls7: rank_announced 0.823 learned 0.861 conservative_0.05 0.862 conservative_0.15 0.865
+  metro_local 2001 ls7: rank_announced 0.827 learned 0.840 conservative_0.05 0.848 conservative_0.15 0.833
+  metro_local 2002 ls7: rank_announced 0.809 learned 0.851 conservative_0.05 0.842 conservative_0.15 0.840
+  metro_local 2003 ls7: rank_announced 0.805 learned 0.794 conservative_0.05 0.806 conservative_0.15 0.812
+  metro_local 2004 ls7: rank_announced 0.858 learned 0.831 conservative_0.05 0.837 conservative_0.15 0.838
+  metro_local 2005 ls7: rank_announced 0.830 learned 0.812 conservative_0.05 0.817 conservative_0.15 0.827
+  metro_local 2006 ls7: rank_announced 0.866 learned 0.855 conservative_0.05 0.853 conservative_0.15 0.849
+  metro_local 2007 ls7: rank_announced 0.860 learned 0.861 conservative_0.05 0.857 conservative_0.15 0.853
+  metro_local 2008 ls7: rank_announced 0.853 learned 0.852 conservative_0.05 0.847 conservative_0.15 0.865
+  metro_local 2009 ls7: rank_announced 0.846 learned 0.856 conservative_0.05 0.859 conservative_0.15 0.864
+  metro_local 2010 ls7: rank_announced 0.840 learned 0.845 conservative_0.05 0.831 conservative_0.15 0.842
+peak memory 3158 MB
+[pilot V0_current s0] done in 1140s
