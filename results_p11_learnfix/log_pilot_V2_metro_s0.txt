@@ -19,5 +19,5 @@
   metro_local 2008 ls7: rank_announced 0.853 learned 0.854 conservative_0.05 0.858 conservative_0.15 0.840
   metro_local 2009 ls7: rank_announced 0.846 learned 0.849 conservative_0.05 0.852 conservative_0.15 0.856
   metro_local 2010 ls7: rank_announced 0.840 learned 0.843 conservative_0.05 0.842 conservative_0.15 0.853
-peak memory 4664 MB
-[pilot V2_metro s0] done in 1685s
+peak memory 4672 MB
+[pilot V2_metro s0] done in 1683s
