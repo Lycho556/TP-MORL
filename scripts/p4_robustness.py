@@ -133,7 +133,9 @@ def part_metro():
             print(rows[-1]["r_zero"], rows[-1]["premium"], round(rows[-1]["catch_near"], 3),
                   round(rows[-1]["catch_far"], 3), f"{time.time()-t0:.0f}s", flush=True)
     df = pd.DataFrame(rows); base = pd.read_csv(os.path.join(P.REPO, "results_p2/start_now_by_distance.csv")).set_index("field").loc["metro"]
-    b = df.iloc[0]; assert abs(b.catch_near - base.share_now_near) < 1e-12 and abs(b.catch_far - base.share_now_far) < 1e-12
+    b = df.iloc[0]
+    if not os.environ.get("TPMORL_PLAN_B"):   # P12: the published file is equal-value; no check under Plan B
+        assert abs(b.catch_near - base.share_now_near) < 1e-12 and abs(b.catch_far - base.share_now_far) < 1e-12
     df.to_csv(os.path.join(OUT, "metro_start_now.csv"), index=False); print(df.round(3).to_string(index=False))
 
 
@@ -146,7 +148,7 @@ def part_spatial():
     rl = {int(u): int(t) for u, t in json.load(open(os.path.join(P.REPO, "results_p3_metro/rl_schedule_main_ls7_s0.json")))["init"].items()}
     for ls, res in sched.items():
         res = dict(res); res["reference"] = dict(ctx["oplan"])
-        if ls == 7:
+        if ls == 7 and not os.environ.get("TPMORL_PLAN_B"):   # P12: the published RL schedule is equal-value
             res["rl_seed0"] = rl
         for rule, init in res.items():
             u = np.array(sorted(init), int); e = np.array([init[k] for k in u]) - best[u]

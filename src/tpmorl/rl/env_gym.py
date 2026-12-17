@@ -64,7 +64,7 @@ USE_BY_CHANNEL = {1: "I", 2: "R", 3: "C", 5: "I"}
 # objectives/unit_value.PROFILES. When set, a unit's value is the multi-indicator value of
 # unit_value.unit_table (Luo's utilities, policy-based target use), read through farcap,
 # and the infrastructure premium applies only to its floor-area share (opp.infra_share).
-PLAN_B = None
+PLAN_B = os.environ.get("TPMORL_PLAN_B") or None   # P12: TPMORL_PLAN_B=balanced sets it for a whole run
 # Listing rule under Plan B (who enters the annual list of M units):
 #   "split" (default): the M renewal units (P1-P3) with the highest floor area x opportunity, as
 #            owners and developers apply, plus a separate list of at most M farmland units (P5),

@@ -120,3 +120,44 @@ Smoke run (2026-12-17, before the commit): `SMOKE=1 bash 启动实验_P11服务�
 (2 training fields, 2 validation fields, 2 local scenarios, test fields 1-2, one listing draw,
 seeds 0-1) to test the pipeline. Its numbers carry no information on the registered test and are
 not used; its folder results_p11_learnfix_smoke/ is not committed.
+
+## Addendum 6 (2026-12-17, after the P11 registered test, before any P12 run): the manuscript under Plan B
+Plan approved by the user (Claude Doc "论文改为方案乙主模型并加入新学习修正的修改方案"). The manuscript's main
+specification becomes Plan B (balanced profile, listing option A) with the P11 correction as registered in
+Addendum 5 (V3_both, kappa 4, conservative rollout tau = 0.05, gate on the local validation scenarios). The
+published equal-value specification is kept as a robustness check with its numbers unchanged. No parameter,
+field, seed, listing draw or rule changes; every number of the revised manuscript is written by code.
+Runs (启动实验_P12服务器.sh, outputs under results_p12_paper/):
+1. Rule-based results under Plan B. The switch TPMORL_PLAN_B=balanced (environment variable read by env_gym;
+   unset = published model, which must still reproduce the reference 6876.246) is set for the existing
+   scripts, run in a scratch copy of the repository so that no published result folder is overwritten:
+   p1_rolling_horizon (all jobs), p2_announced_greedy, p2_equivalence_check, p2_timing_space,
+   p3_timing_space_metro, p4_robustness (quota, gamma, metro, spatial), p5_spatial_ext, p5_spatial_fields
+   (main, metro, test), p5_build_years, p5_unit_delineation, p8_delineation_fields (8, 12, 18),
+   p8_cellfield_delineation (8, 12, 18; rep, mean), p5_external_check, p5_no_p5, p8_announce_error (main,
+   1-10), and p10_plan_b --rules for the growth and people_env profiles (weight sensitivity, rules only).
+   Their result folders are copied to results_p12_paper/rules/. For the 8- and 18-cell inventories the
+   distance of a unit to the nearest station is computed from its cell centres, the rule that gives the
+   12-cell table (checked: maximum difference 5e-10 m); the 12-cell table itself is read as before.
+   Checks that compare with a published equal-value file are skipped under the switch, nothing else.
+2. P11 correction rerun: V3_both, seeds 0-4, the code of Addendum 5 with the schedules saved
+   (--save-sched). Check: every ratio equals results_p11_learnfix/formal_V3_both_s*.csv; if not, the
+   registered numbers stand and the difference is reported. From the schedules: delivered quantities
+   (floor area by use, farmland, Luo indicators, infrastructure at completion), the selection/timing
+   decomposition, and overlap with the rule schedules. The difference to trajectory-informed greedy is
+   reported with its 95% t-interval over the C3 units of comparison (test draws; listing draws).
+3. Ablation (descriptive, not a selection): V0_current, V1_wait and V2_metro with seeds 0-4 and the formal
+   evaluation sets. Reported for the registered rollout (conservative, tau = 0.05) and for the plain rollout.
+   The selection of Addendum 5 is not revisited whatever the ablation shows.
+4. Spatial hold-out of the registered correction (as results_p8_spatial/PREREGISTRATION.md): folds G
+   (Guangming, Fenghuang, Xinhu) and M (Gongming, Yutang, Matian); training data of V3_both restricted to
+   units outside the fold; each unit scored by the model that never saw its fold, in the conservative
+   rollout (tau = 0.05); seeds 0-4; test draws 1-10 (listing draw 7) and the observed metro field (listing
+   draws 7, 0-4). Sanity check in each job: the full model in both slots must reproduce the registered
+   conservative ratio on test draw 1. Primary metric: test draws, mean over draws of (cross-fitted - ranking
+   on announced plans), each draw averaged over seeds, 95% t-interval over draws. Full-model gain +0.085.
+   Transfer strongly supported: mean >= +0.068 (0.8 x full gain) and interval above 0; supported:
+   mean >= +0.0425 (half) and interval above 0; not supported: interval contains 0 or mean <= 0;
+   otherwise partly supported. The metro difference is reported whatever the outcome.
+Reporting: every outcome as it comes. The information-versus-coordination verdict is the C2 rule of
+Addendum 2 applied to the recomputed numbers.

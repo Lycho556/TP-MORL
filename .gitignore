@@ -60,3 +60,4 @@ results_p9_usevalue/models_*/
 # P11 random metro scenarios (rebuilt by scripts/p11_learnfix.py)
 .cache/
 results_p11_learnfix_smoke/
+results_p12_paper_smoke/

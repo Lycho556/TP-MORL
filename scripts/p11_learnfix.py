@@ -14,7 +14,7 @@ listing option A). Plan and criteria: results_p10_planB/PREREGISTRATION.md, Adde
 Pilot (validation only):  python scripts/p11_learnfix.py --mode pilot  --version V --kappa K --metro-mix M --seed 0
 Formal (registered):      python scripts/p11_learnfix.py --mode formal --version V --kappa K --metro-mix M --seed S
 Output: results_p11_learnfix/{mode}_{version}_s{seed}.csv (one row per scenario and rule)."""
-import argparse, os, shutil, sys, tempfile, time
+import argparse, json, os, shutil, sys, tempfile, time
 import numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, "..", "src"))
 import p1_common as P
@@ -94,7 +94,7 @@ def train(seed, kappa, metro_mix, n_train, n_metro):
     return qa, qb
 
 
-def evaluate(C, ann, efn, qa, qb, with_traj):
+def evaluate(C, ann, efn, qa, qb, with_traj, inits=None):
     EV, v = C["EV"], C["v_orc"]
     r = {"rank_announced": run_rolling(C["env_fn"](), lambda t: now_only(ann[t], t), C["elig"])}
     r["learned"] = fqi.rollout(efn, qa, qb, None)[0]
@@ -103,6 +103,8 @@ def evaluate(C, ann, efn, qa, qb, with_traj):
     if with_traj:
         r["trajectory"] = C["G"].run_policy(C["env_fn"](), EV, C["EVm"], "forecast", quota=int(P.DEFAULTS["quota"]),
                                             rng=np.random.default_rng(0))[0]
+    if inits is not None:                 # P12: keep the schedules ({unit: initiation year})
+        inits.update({k: {int(u): int(t) for u, t in init.items()} for k, init in r.items()})
     return {k: ev_value(EV, init) / v for k, init in r.items()}
 
 
@@ -129,13 +131,19 @@ def run(a):
     os.makedirs(a.out, exist_ok=True); set_profile("balanced"); t0 = time.time()
     qa, qb = train(a.seed, a.kappa, bool(a.metro_mix), a.n_train, a.n_metro)
     print(f"[{a.mode} {a.version} s{a.seed}] trained ({time.time()-t0:.0f}s)", flush=True)
-    rows = []
+    rows, sched = [], []
     for kind, scen, ls, C, ann, efn in eval_sets(a.mode, a):
-        res = evaluate(C, ann, efn, qa, qb, with_traj=(a.mode == "formal"))
+        ini = {} if a.save_sched else None
+        res = evaluate(C, ann, efn, qa, qb, with_traj=(a.mode == "formal"), inits=ini)
+        if a.save_sched:
+            sched += [dict(kind=kind, scen=str(scen), listing=int(ls), rule=k, init=v) for k, v in ini.items()]
         rows += [dict(mode=a.mode, version=a.version, kappa=a.kappa, metro_mix=a.metro_mix, seed=a.seed,
                       kind=kind, scen=scen, listing=ls, rule=k, ratio=v) for k, v in res.items()]
         print(f"  {kind} {scen} ls{ls}: " + " ".join(f"{k} {v:.3f}" for k, v in res.items()), flush=True)
     pd.DataFrame(rows).to_csv(os.path.join(a.out, f"{a.mode}_{a.version}_s{a.seed}.csv"), index=False)
+    if a.save_sched:
+        with open(os.path.join(a.out, f"{a.mode}_{a.version}_s{a.seed}_schedules.json"), "w") as f:
+            json.dump(sched, f)
     import resource
     rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     print(f"peak memory {rss / 2**20 if sys.platform == 'darwin' else rss / 1024:.0f} MB", flush=True)
@@ -154,4 +162,5 @@ if __name__ == "__main__":
     ap.add_argument("--test-fields", type=int, nargs="+", default=list(range(1, 11)))
     ap.add_argument("--listings", type=int, nargs="+", default=[7, 0, 1, 2, 3, 4])
     ap.add_argument("--out", default=OUT)
+    ap.add_argument("--save-sched", action="store_true", help="P12: also write the schedules as JSON")
     run(ap.parse_args())

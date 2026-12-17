@@ -40,6 +40,26 @@ STATION_M = 500.0
 _CACHE = {}
 
 
+def station_distance(ds, uid_grid, U):
+    """Distance (m) from each unit to its nearest metro station, keyed by uid.
+    The 12-cell inventory reads metro/unit_station_distance.csv as before. Another delineation
+    (gm_dataset_v1_units8/18, whose metro/ folder links to the 12-cell one) gets the same rule
+    computed from its own cells: minimum over the unit's 100 m cell centres of the distance to a
+    station (this rule reproduces the 12-cell table to within 5e-10 m)."""
+    t = pd.read_csv(os.path.join(ds, "metro", "unit_station_distance.csv")).set_index("uid")
+    g = np.asarray(uid_grid).reshape(-1)
+    n_ds = np.array([int((g == u).sum()) for u in U["uid"].values])
+    if set(U["uid"].values) <= set(t.index) and np.array_equal(t.loc[U["uid"].values, "ncell"].to_numpy(int), n_ds):
+        return t["d_nearest"]
+    xy = np.load(os.path.join(ds, "grid_100m", "cell_centre_xy.npy")).reshape(-1, 2)
+    st = pd.read_csv(os.path.join(ds, "metro", "stations.csv"))[["x", "y"]].to_numpy(float)
+    out = {}
+    for u in U["uid"].values:
+        c = xy[g == u]
+        out[u] = float(np.sqrt(((c[:, None, :] - st[None]) ** 2).sum(2)).min())
+    return pd.Series(out)
+
+
 def unit_table(ds, profile, station_m=STATION_M):
     """One row per candidate unit, in candidate_units.csv order."""
     key = (os.path.abspath(ds), profile, float(station_m))
@@ -51,7 +71,7 @@ def unit_table(ds, profile, station_m=STATION_M):
     w = PROFILES[profile]
     Un = np.asarray(UUM, float) / np.abs(np.asarray(UUM, float)).max(1, keepdims=True)
     ix = {r: k for k, r in enumerate(ROWS)}
-    d = pd.read_csv(os.path.join(ds, "metro", "unit_station_distance.csv")).set_index("uid")["d_nearest"]
+    d = station_distance(ds, uid, U)
     rows = []
     for _, r in U.iterrows():
         cells = uid == r["uid"]
