@@ -1,0 +1,9 @@
+{
+ "version": "V3_both",
+ "kappa": 4.0,
+ "metro_mix": 1,
+ "rule": "conservative_0.05",
+ "score": 0.053430473329186046,
+ "g_cluster": 0.07638803926940271,
+ "g_metro_local": 0.030472907388969385
+}
