@@ -55,3 +55,8 @@ data/processed/gm_dataset_v1_units*/
 # 投稿信只留本地
 paper_ijgis/cover/
 results_p8_spatial/models/
+results_p9_usevalue/models_*/
+
+# P11 random metro scenarios (rebuilt by scripts/p11_learnfix.py)
+.cache/
+results_p11_learnfix_smoke/
