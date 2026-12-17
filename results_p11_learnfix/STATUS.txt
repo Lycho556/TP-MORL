@@ -17,3 +17,4 @@
 SELECTED: {'version': 'V3_both', 'kappa': 4.0, 'metro_mix': 1, 'rule': 'conservative_0.05', 'score': 0.053430473329186046, 'g_cluster': 0.07638803926940271, 'g_metro_local': 0.030472907388969385}
 [2026-12-17 13:54:57] stage 3: formal test, V3_both (kappa 4.0, metro scenarios 1), seeds [0 1 2 3 4]
 [2026-12-17 14:22:52] OK pilot V3_both seed 0 (30 min)
+[2026-12-17 14:31:28] OK formal V3_both seed 1 (36 min)
