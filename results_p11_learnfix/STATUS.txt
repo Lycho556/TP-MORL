@@ -10,3 +10,4 @@
 [2026-12-17 13:42:54] OK pilot V0_current seed 0 (19 min)
 [2026-12-17 13:51:54] OK pilot V2_metro seed 0 (28 min)
 [2026-12-17 13:51:57] OK pilot V2_metro seed 0 (28 min)
+[2026-12-17 13:54:51] OK pilot V3_both seed 0 (31 min)
