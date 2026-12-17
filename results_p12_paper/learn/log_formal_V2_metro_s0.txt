@@ -1,0 +1,35 @@
+[formal V2_metro s0] trained (1388s)
+  main main ls7: rank_announced 0.830 learned 0.854 conservative_0.05 0.853 conservative_0.15 0.849 trajectory 0.861
+  main main ls0: rank_announced 0.838 learned 0.856 conservative_0.05 0.856 conservative_0.15 0.858 trajectory 0.860
+  main main ls1: rank_announced 0.829 learned 0.854 conservative_0.05 0.854 conservative_0.15 0.853 trajectory 0.870
+  main main ls2: rank_announced 0.812 learned 0.857 conservative_0.05 0.850 conservative_0.15 0.851 trajectory 0.858
+  main main ls3: rank_announced 0.841 learned 0.856 conservative_0.05 0.856 conservative_0.15 0.853 trajectory 0.857
+  main main ls4: rank_announced 0.841 learned 0.857 conservative_0.05 0.858 conservative_0.15 0.855 trajectory 0.860
+  test 1 ls7: rank_announced 0.813 learned 0.830 conservative_0.05 0.828 conservative_0.15 0.832 trajectory 0.833
+  test 2 ls7: rank_announced 0.811 learned 0.862 conservative_0.05 0.863 conservative_0.15 0.859 trajectory 0.842
+  test 3 ls7: rank_announced 0.790 learned 0.825 conservative_0.05 0.824 conservative_0.15 0.792 trajectory 0.842
+  test 4 ls7: rank_announced 0.782 learned 0.784 conservative_0.05 0.764 conservative_0.15 0.761 trajectory 0.770
+  test 5 ls7: rank_announced 0.790 learned 0.826 conservative_0.05 0.819 conservative_0.15 0.819 trajectory 0.841
+  test 6 ls7: rank_announced 0.831 learned 0.828 conservative_0.05 0.835 conservative_0.15 0.830 trajectory 0.831
+  test 7 ls7: rank_announced 0.772 learned 0.805 conservative_0.05 0.806 conservative_0.15 0.806 trajectory 0.808
+  test 8 ls7: rank_announced 0.808 learned 0.849 conservative_0.05 0.843 conservative_0.15 0.848 trajectory 0.849
+  test 9 ls7: rank_announced 0.871 learned 0.897 conservative_0.05 0.899 conservative_0.15 0.892 trajectory 0.886
+  test 10 ls7: rank_announced 0.779 learned 0.834 conservative_0.05 0.834 conservative_0.15 0.818 trajectory 0.835
+  metro metro ls7: rank_announced 0.890 learned 0.875 conservative_0.05 0.876 conservative_0.15 0.868 trajectory 0.888
+  metro metro ls0: rank_announced 0.891 learned 0.870 conservative_0.05 0.872 conservative_0.15 0.877 trajectory 0.889
+  metro metro ls1: rank_announced 0.890 learned 0.879 conservative_0.05 0.870 conservative_0.15 0.878 trajectory 0.894
+  metro metro ls2: rank_announced 0.887 learned 0.875 conservative_0.05 0.868 conservative_0.15 0.875 trajectory 0.891
+  metro metro ls3: rank_announced 0.878 learned 0.882 conservative_0.05 0.873 conservative_0.15 0.877 trajectory 0.896
+  metro metro ls4: rank_announced 0.882 learned 0.875 conservative_0.05 0.883 conservative_0.15 0.883 trajectory 0.889
+  metro_local 2001 ls7: rank_announced 0.827 learned 0.852 conservative_0.05 0.842 conservative_0.15 0.838 trajectory 0.827
+  metro_local 2002 ls7: rank_announced 0.809 learned 0.847 conservative_0.05 0.861 conservative_0.15 0.851 trajectory 0.872
+  metro_local 2003 ls7: rank_announced 0.805 learned 0.810 conservative_0.05 0.822 conservative_0.15 0.814 trajectory 0.804
+  metro_local 2004 ls7: rank_announced 0.858 learned 0.846 conservative_0.05 0.841 conservative_0.15 0.842 trajectory 0.873
+  metro_local 2005 ls7: rank_announced 0.830 learned 0.821 conservative_0.05 0.826 conservative_0.15 0.838 trajectory 0.846
+  metro_local 2006 ls7: rank_announced 0.866 learned 0.872 conservative_0.05 0.859 conservative_0.15 0.866 trajectory 0.878
+  metro_local 2007 ls7: rank_announced 0.860 learned 0.860 conservative_0.05 0.862 conservative_0.15 0.855 trajectory 0.851
+  metro_local 2008 ls7: rank_announced 0.853 learned 0.854 conservative_0.05 0.858 conservative_0.15 0.840 trajectory 0.854
+  metro_local 2009 ls7: rank_announced 0.846 learned 0.849 conservative_0.05 0.852 conservative_0.15 0.856 trajectory 0.872
+  metro_local 2010 ls7: rank_announced 0.840 learned 0.843 conservative_0.05 0.842 conservative_0.15 0.853 trajectory 0.850
+peak memory 5208 MB
+[formal V2_metro s0] done in 2197s
