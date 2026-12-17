@@ -64,3 +64,4 @@
 [2026-12-17 16:21:32] OK rules p8_annerr_summary (0 min)
 [2026-12-17 16:21:32] rules: 124 files copied to results_p12_paper/rules (1 failed jobs; logs in results_p12_paper/rules/logs)
 [2026-12-17 16:27:13] OK learn V2_metro seed 3 (36 min)
+[2026-12-17 16:27:22] OK learn V2_metro seed 1 (36 min)
