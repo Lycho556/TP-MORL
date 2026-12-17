@@ -78,3 +78,4 @@
 [2026-12-17 16:33:43] OK holdout seed 2 (42 min)
 [2026-12-17 16:33:50] OK learn V3_both seed 2 (42 min)
 [2026-12-17 16:34:38] OK learn V3_both seed 3 (43 min)
+V3_both rerun vs registered P11: 800 ratios compared, max abs diff 0.000e+00
