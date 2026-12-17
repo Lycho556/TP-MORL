@@ -46,6 +46,47 @@ N_FEAT = 32
 N_PAIR_FEAT = N_FEAT + 12 + 2 + 3 + 1  # +本对成本/预算, +当前可用预算/年度额度, +是否为「到此为止」, +已承诺占用/年度额度
 CH_ORDER = [1, 2, 3, 5]
 
+# P9 (rev40): use-specific value of delivered floor area. Default None = the published model, in
+# which value is FAR ceiling x cells whatever the target use. When set, each unit's farcap is
+# multiplied by the weight of its target use, so the EV table, the reference schedule, the
+# prescreen score, the announced forecast and the learner's features all read the same value.
+#   USE_VALUE      dict use -> weight, uses "R" residential, "C" commercial, "I" industrial
+#   USE_TARGET     dict of variants: "p1_station_m": P1 units within this distance (m) of a
+#                  metro station take residential use (Shenzhen rule 2019 No. 4, art. 15);
+#                  "p5_use": use of P5 units ("I" default, as the retained target I1).
+# The default use by channel is the target that fix_one_target_per_unit() retains:
+# P1 -> I1, P2 -> R1/R2, P3 -> C, P5 -> I1.
+USE_VALUE = None
+USE_TARGET = None
+USE_BY_CHANNEL = {1: "I", 2: "R", 3: "C", 5: "I"}
+
+# P10 Plan B test (default None = published model): name of a profile in
+# objectives/unit_value.PROFILES. When set, a unit's value is the multi-indicator value of
+# unit_value.unit_table (Luo's utilities, policy-based target use), read through farcap,
+# and the infrastructure premium applies only to its floor-area share (opp.infra_share).
+PLAN_B = None
+# Listing rule under Plan B (who enters the annual list of M units):
+#   "split" (default): the M renewal units (P1-P3) with the highest floor area x opportunity, as
+#            owners and developers apply, plus a separate list of at most M farmland units (P5),
+#            converted by government-led land consolidation: those with the highest planning value
+#            at current infrastructure x opportunity, if that value is > 0.
+#   "floor": every unit by floor area (results_p10_planB/v2_list_by_floor_area).
+#   "value": every unit by the Plan B value without infrastructure (results_p10_planB/v1_before_fix).
+PLAN_B_LISTING = "split"
+
+
+def unit_uses(ch, uid, ds):
+    """Target use ("R", "C", "I") of each unit under USE_TARGET (see above)."""
+    use = np.array([USE_BY_CHANNEL[int(c)] for c in ch], dtype=object)
+    v = USE_TARGET or {}
+    if v.get("p5_use"):
+        use[np.asarray(ch) == 5] = v["p5_use"]
+    if v.get("p1_station_m"):
+        d = pd.read_csv(os.path.join(ds, "metro", "unit_station_distance.csv"))
+        dist = d.set_index("uid")["d_nearest"].reindex(np.asarray(uid)).values
+        use[(np.asarray(ch) == 1) & (dist <= float(v["p1_station_m"]))] = "R"
+    return use
+
 # 生命周期特征消融开关。False 时把 16..21 这六维**置零**而不是删掉：
 #   位宽、网络形状、参数量、初始化、优化器状态全部不变，两组之间只差
 #   \"策略能否看到剩余时间与 slack\" 这一件事，构成单因子消融。
@@ -161,6 +202,24 @@ class RenewalEnv:
         self.press = self.U["压力"].values.astype(float)
         self.press = self.press / max(self.press.max(), 1e-9)
         self.farcap = np.array([FAR_CAP.get(int(c), FAR_CAP[5]) for c in self.ch])
+        if USE_VALUE is not None:           # P9: value by target use (default off)
+            self.use = unit_uses(self.ch, self.U["uid"].values, ds)
+            self.farcap = self.farcap * np.array([float(USE_VALUE[u]) for u in self.use])
+        self.infra_share = None
+        self.plan_b_target = None
+        # Listing (who applies) follows floor area, as in the published model; under Plan B
+        # only the planner's valuation changes. Identical to farcap unless PLAN_B is set.
+        self.farcap_listing = self.farcap.copy()
+        if PLAN_B is not None:              # P10: multi-indicator value (default off)
+            from tpmorl.objectives.unit_value import unit_table
+            tb = unit_table(ds, PLAN_B).set_index("uid").reindex(self.U["uid"].values)
+            if tb["base"].isna().any():
+                raise ValueError("PLAN_B: unit table does not cover every candidate unit")
+            self.farcap = tb["base"].values / np.maximum(self.ncell, 1)
+            self.use = tb["target"].values
+            self.infra_share = tb["share"].values.astype(float)
+            from tpmorl.objectives.reward import CLASSES as _CL
+            self.plan_b_target = np.array([_CL.index(c) for c in tb["target"].values], dtype=np.int64)
         self.weights = np.ones(len(OBJ_NAMES)) if weights is None else np.asarray(weights, float)
         self.scale = np.ones(len(OBJ_NAMES)) if scale is None else np.asarray(scale, float)
 
@@ -258,8 +317,37 @@ class RenewalEnv:
             oi = self.opp.opportunity_index(self.t)
             oi = (np.full(self.n, 1.0) if np.ndim(oi) == 0
                   else np.asarray(oi, float))
-            sc = oi[pu] * self.farcap[pu] * self.ncell[pu]
+            sc = oi[pu] * self.farcap_listing[pu] * self.ncell[pu]
+            if getattr(self, "plan_b_target", None) is not None:
+                return self._plan_b_listing(pu, oi, sc, k)
         return np.argsort(-sc, kind="stable")[:k]
+
+    def _plan_b_listing(self, pu, oi, sc_floor, k):
+        """Rows of the listed pool under Plan B (see PLAN_B_LISTING)."""
+        mode = PLAN_B_LISTING
+        if mode == "floor":
+            return np.argsort(-sc_floor, kind="stable")[:k]
+        if mode == "value":
+            return np.argsort(-(oi[pu] * self.farcap[pu] * self.ncell[pu]), kind="stable")[:k]
+        if mode != "split":
+            raise ValueError(f"PLAN_B_LISTING must be split/floor/value, got {mode!r}")
+        # Applications: the k renewal units (P1-P3) with the highest floor area x opportunity.
+        ren = np.where(self.ch[pu] != 5)[0]
+        top = ren[np.argsort(-sc_floor[ren], kind="stable")[:k]]
+        # Government-led land consolidation: the (at most k) farmland units (P5) with the highest
+        # planning value at the current infrastructure level, if positive; a separate list that
+        # does not compete for the k application places.
+        p5 = np.where(self.ch[pu] == 5)[0]
+        if p5.size:
+            u5 = pu[p5]
+            v5 = self.farcap[u5] * self.ncell[u5] * np.array(
+                [self.opp.value_mult(int(u), self.t, self.t) for u in u5])
+            sc5 = oi[u5] * v5
+            ok = (v5 > 0) & (oi[u5] > 0)
+            gov = p5[ok][np.argsort(-sc5[ok], kind="stable")[:k]]   # at most k, as for applications
+        else:
+            gov = p5
+        return np.sort(np.concatenate([top, gov]))
 
     def fix_one_target_per_unit(self):
         """**诊断用**：每个单元只保留一个目标功能，候选配对数降为单元数。
@@ -287,6 +375,11 @@ class RenewalEnv:
         self._pu_all = self._pu_all[keep]
         self._pt_all = self._pt_all[keep]
         self._cost_all = self._cost_all[keep]
+        if getattr(self, "plan_b_target", None) is not None:
+            # P10 Plan B: the policy-based target use (e.g. R2 near stations), so that the
+            # target feature and the pair cost match the use the value is computed for.
+            self._pt_all = self.plan_b_target[self._pu_all]
+            self._cost_all = self.PC[self._pu_all, self._pt_all]
         return len(keep)
 
     def pair_cost(self, u, tg):
@@ -342,6 +435,7 @@ class RenewalEnv:
             row=self.U["row"].values if "row" in self.U else None,
             col=self.U["col"].values if "col" in self.U else None,
             uid=self.U["uid"].values if "uid" in self.U else None)
+        self.opp.infra_share = getattr(self, "infra_share", None)   # P10 Plan B, None by default
         self.env = RenewalSchedule(self.ch, seed=self.seed if seed is None else seed,
                                    opp=self.opp)
         self.t = 0

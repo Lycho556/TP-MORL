@@ -397,7 +397,15 @@ def inst_tag():
         else f"K{R.CELL_COST_MODE[0].upper()}"
     # v17：机会场。全关时 tag() 返回空串，既有缓存键逐字不变。
     from tpmorl.env import opportunity as O
-    return f"V{S.TAU_VALID}E{S.TAU_EXT}{cooldown_tag()}Y{y}{t}{g}{q}{a}{m}{k}{O.tag()}"
+    # P9: use-specific value, only when switched on (default None keeps every existing key)
+    u = ""
+    if env_gym.USE_VALUE is not None:
+        import hashlib
+        u = "U" + hashlib.md5(repr((sorted(env_gym.USE_VALUE.items()),
+                                    sorted((env_gym.USE_TARGET or {}).items()))).encode()).hexdigest()[:4]
+    if getattr(env_gym, "PLAN_B", None) is not None:    # P10 Plan B, only when switched on
+        u += "B" + str(env_gym.PLAN_B) + "L" + str(getattr(env_gym, "PLAN_B_LISTING", "split"))
+    return f"V{S.TAU_VALID}E{S.TAU_EXT}{cooldown_tag()}Y{y}{t}{g}{q}{a}{m}{k}{O.tag()}{u}"
 
 
 def _hazard_tag(hz):

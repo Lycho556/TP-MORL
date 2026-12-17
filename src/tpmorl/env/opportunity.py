@@ -249,6 +249,10 @@ class OpportunityField:
     形状均为 (n, T_total+1)，`T_total` 取评价期 T_eval，使尾部评价年也能取到值。
     """
 
+    # P10 Plan B (default None): per-unit share of value that the infrastructure premium
+    # applies to (floor-area terms only; see objectives/unit_value.py). Set by RenewalEnv.reset().
+    infra_share = None
+
     def __init__(self, n, T, T_total=None, row=None, col=None, seed=None,
                  uid=None):
         if CELL_FIELD is not None:
@@ -478,6 +482,8 @@ class OpportunityField:
             return 1.0
         i = int(u)
         j = int(np.clip(t_done, 0, self.infra.shape[1] - 1))
+        if self.infra_share is not None:      # P10 Plan B: premium on the floor-area share only
+            return float(1.0 + A_INFRA * float(self.infra_share[i]) * float(self.infra[i, j]))
         return float(1.0 + A_INFRA * float(self.infra[i, j]))
 
     def hazard_mult(self, t):

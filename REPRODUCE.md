@@ -29,9 +29,9 @@ rebuild this dataset (`bash scripts/fetch_raw.sh`, then `python -m tpmorl.data.b
 ## Manuscript item -> script -> output
 
 Table and figure numbers refer to the submitted manuscript (Tables 1-5, Figures 1-7, A1) and its
-supplementary material (Tables S1-S29, Figure S1). `python scripts/audit_manuscript_numbers.py`
+supplementary material (Tables S1-S31, Figure S1). `python scripts/audit_manuscript_numbers.py`
 recomputes the numbers in the text and tables from the result files below and reports
-`144 checks, 0 not found`.
+`168 checks, 0 not found`.
 
 ### Main text
 
@@ -70,8 +70,10 @@ recomputes the numbers in the text and tables from the result files below and re
 | S27 (spatial hold-out of the learned correction; pre-registered in `results_p8_spatial/PREREGISTRATION.md`) | `python scripts/p8_spatial_holdout.py --seed S` for S = 0-4 (`--sanity` checks the cross-fitted rollout against `fqi.rollout`), then `python scripts/p8_spatial_summary.py` | `results_p8_spatial/` |
 | S28 (announcement timetable errors; pre-registered in `results_p8_annerr/PREREGISTRATION.md`) | `python scripts/p8_announce_error.py --field F` for F = main, 1-10, then `python scripts/p8_announce_error_summary.py` | `results_p8_annerr/` |
 | S29 (unit delineation with a common cell-level future; pre-registered in `results_p8_delineation/PREREGISTRATION_cellfield.md`) | `python scripts/p8_cellfield_delineation.py --target T --mode M` for T = 8, 12, 18 and M = rep, mean (uses `opportunity.CELL_FIELD`; default `None` leaves every other result unchanged), then `python scripts/p8_cellfield_summary.py` | `results_p8_delineation/cell_*` |
+| Table A1 (channels and target uses); S30, S31 (value of floor area by target use; pre-registered in `results_p9_usevalue/PREREGISTRATION.md`) | `python scripts/p9_use_value.py --rules --wset W` for W = W0, W1, W2, and `--rules --wset W1 --variant V` for V = p1station, p5res; `python scripts/p9_use_value.py --learned --wset W1 --seed S` for S = 0-4; `python scripts/p9_use_value.py --channel-table --concentration`; then `python scripts/p9_summary.py` (uses `env_gym.USE_VALUE`; default `None` leaves every other result unchanged; run under Python 3.10 and scikit-learn 1.7.2, see the registration) | `results_p9_usevalue/` |
+| Not in the manuscript: E1 sweep of the industrial weight (`results_p9_usevalue/PREREGISTRATION_sweep.md`) and Plan B test, multi-indicator value from Luo's utilities with policy-based target use (`results_p10_planB/PREREGISTRATION.md`) | `python scripts/p9_use_value.py --rules --wset W` for W = WI010, WI050, WI075, WI100, then `python scripts/p9_summary.py`; `python scripts/p10_plan_b.py --rules --profile P` for P = balanced, growth, people_env; `python scripts/p10_plan_b.py --learned --profile balanced --seed S` for S = 0-4; `python scripts/p10_plan_b.py --concentration`; then `python scripts/p10_summary.py` (uses `env_gym.PLAN_B` and `OpportunityField.infra_share`; default `None` leaves every other result unchanged) | `results_p9_usevalue/`, `results_p10_planB/` |
 
-Fitted models (`results_p5_spatial/models/`, `results_p6_shift/models_early/`, about 3 GB each)
+Fitted models (`results_p5_spatial/models/`, `results_p6_shift/models_early/`, `results_p9_usevalue/models_W1/`, about 3 GB each)
 are not committed; the scripts above recreate them.
 
 ## Figures

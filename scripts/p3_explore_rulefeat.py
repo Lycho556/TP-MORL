@@ -54,6 +54,12 @@ def wrap_env_fn(env_fn, ann):
             ok = u >= 0
             c1 = np.zeros(len(u), np.float32); c2 = np.zeros(len(u), np.float32)
             c1[ok] = ann[t][u[ok], t]; c2[ok] = best[t][u[ok]]
+            if getattr(e, "infra_share", None) is not None:
+                # P10 Plan B: the floor-area part of value per cell (the part the infrastructure
+                # premium acts on). Inserted before f_now, f_best so F_NOW_COL stays -5.
+                c0 = np.zeros(len(u), np.float32)
+                c0[ok] = e.farcap[u[ok]] * e.infra_share[u[ok]] / 10.0
+                return np.column_stack([X, c0, c1, c2]).astype(np.float32), meta, cost, units
             return np.column_stack([X, c1, c2]).astype(np.float32), meta, cost, units
         e.pairs = pairs
         return e
