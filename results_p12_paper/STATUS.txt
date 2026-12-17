@@ -40,3 +40,4 @@
 [2026-12-17 16:12:48] OK rules p4_gamma (2 min)
 [2026-12-17 16:14:16] OK rules p4_quota (3 min)
 [2026-12-17 16:15:53] OK learn V0_current seed 3 (25 min)
+[2026-12-17 16:16:01] OK learn V0_current seed 2 (25 min)
