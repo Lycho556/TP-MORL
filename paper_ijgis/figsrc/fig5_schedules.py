@@ -109,11 +109,11 @@ _KEY = {"static_greedy": "persistence", "temporal_greedy": "trajectory", "rollin
 SCH = {k: _S[v] for k, v in _KEY.items()}
 # (a) maps: four rules; (b) strip: the same four plus trajectory-informed greedy
 rules_map = [("static_greedy", "Persistence greedy", "static"),
-             ("rl", "Learned value\ncorrection", "rl"),
+             ("rl", "TP-RL\n(this study)", "rl"),
              ("rolling_full", "Rolling horizon, full", "rolling"),
              ("optimum", "Reference schedule", "optimum")]
 rules = [("static_greedy", "Persistence greedy", "static"),
-         ("rl", "Learned value correction", "rl"),
+         ("rl", "TP-RL (this study)", "rl"),
          ("temporal_greedy", "Trajectory-informed greedy", "temporal"),
          ("rolling_full", "Rolling horizon, full", "rolling"),
          ("optimum", "Reference schedule", "optimum")]
@@ -246,7 +246,7 @@ for i, (k, name, ck) in enumerate(rules):
     m = e.mean()
     axc.plot([m, m], [y - 0.34, y + 0.34], color=COL[ck], lw=1.6)
     axc.text(1.012, y, f"mean {m:.2f}", va="center", ha="left", fontsize=7.5, color="#333333", transform=mpl.transforms.blended_transform_factory(axc.transAxes, axc.transData))
-    axc.text(-0.012, y, name, va="center", ha="right", fontsize=8, transform=mpl.transforms.blended_transform_factory(axc.transAxes, axc.transData))
+    axc.text(-0.012, y, name, va="center", ha="right", fontsize=8, fontweight=("bold" if k == "rl" else "normal"), transform=mpl.transforms.blended_transform_factory(axc.transAxes, axc.transData))
 axc.set_xlim(0.2, 1.0)
 axc.set_xticks([0.2, 0.4, 0.6, 0.8, 1.0])
 axc.set_ylim(-0.6, len(rules) - 0.4)

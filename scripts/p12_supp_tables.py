@@ -60,7 +60,7 @@ for lab, M in [("20", 20), ("All", 0)]:
     rows.append(f"{lab} & {f3(v[0])} & {f3(v[1])} & {lc} & {f3(v[2])} & {f3(v[3])} & {f3(v[4])} & {f3(v[5])} \\\\")
     N[f"metro|{lab}"] = dict(zip(RULES4 + ["info", "coord"], v))
 N["metro_learned"] = dict(mean=float(LM.mean()), sd=float(LM.std(ddof=1)), n=int(len(LM)))
-T["metro"] = tab("@{}lccccccc@{}", "  & Persistence & Announced & Learned value & Trajectory- & Rolling, & & \\\\\n$M$ & greedy & plans & correction$^{\\dagger}$ & informed & full & Inform. & Coord. \\\\", rows)
+T["metro"] = tab("@{}lccccccc@{}", "  & Persistence & Announced & TP-RL & Trajectory- & Rolling, & & \\\\\n$M$ & greedy & plans & (this study)$^{\\dagger}$ & informed & full & Inform. & Coord. \\\\", rows)
 
 rows = []
 for lab, var in [("Main configuration", "base"), ("Amplitude $\\times 0.5$", "amp_low"), ("Amplitude $\\times 1.5$", "amp_high"),
@@ -289,8 +289,8 @@ for g, gl, kind in [("test", "Test draws", "test"), ("metro", "Metro field", "me
     m, lo, hi = tci(per.values); above = int(((h.crossfit - h.rank_announced) > 0).sum())
     rows.append(f"{gl} & {f3(h.rank_announced.mean())} & {f3(full)} & {f3(h.crossfit.mean())} & {sg(m)} ({sg(lo)} to {sg(hi)}) & {above} of {len(h)} \\\\")
     N[f"holdout|{g}"] = dict(rank=float(h.rank_announced.mean()), full=float(full), cross=float(h.crossfit.mean()), gain=float(m), lo=float(lo), hi=float(hi), above=above, n=int(len(h)))
-T["holdout"] = tab("@{}lccccc@{}", " & Ranking on & Correction, & Cross-fitted & Gain over ranking & Runs above \\\\\n"
-                   " & announced plans & all units & correction & (95\\% $t$-interval) & ranking \\\\", rows)
+T["holdout"] = tab("@{}lccccc@{}", " & Ranking on & TP-RL, & TP-RL, & Gain over ranking & Runs above \\\\\n"
+                   " & announced plans & all units & cross-fitted & (95\\% $t$-interval) & ranking \\\\", rows)
 
 # ---- rerun check and run times
 P11 = pd.concat([pd.read_csv(f) for f in glob.glob(os.path.join(ROOT, "results_p11_learnfix", "formal_V3_both_s*.csv"))])

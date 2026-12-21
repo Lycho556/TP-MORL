@@ -1,12 +1,12 @@
 Persistence greedy & current conditions & 0.715 & 0.745 & 0.845 \\
 Static ranking & planning value, once & 0.779 & 0.803 & 0.869 \\
 Ranking on announced plans & announced plans & 0.805 & 0.832 & 0.886 \\
-Learned value correction$^{\dagger}$ & announced plans + correction & 0.890 & 0.886 & 0.908 \\
+TP-RL (this study)$^{\dagger}$ & announced plans + correction & 0.890 & 0.886 & 0.908 \\
 Trajectory-informed greedy & true trajectories & 0.834 & 0.861 & 0.891 \\
 Rolling horizon, full & true trajectories + re-planning & 0.922 & 0.929 & 0.936 \\
 \midrule
-\multicolumn{2}{@{}l}{Learned value correction minus ranking on announced plans} & $+0.085$ & $+0.054$ & $+0.022$ \\
+\multicolumn{2}{@{}l}{TP-RL minus ranking on announced plans} & $+0.085$ & $+0.054$ & $+0.022$ \\
 \multicolumn{2}{@{}l}{\quad 95\% $t$-interval ($n = 10$; $n = 6$; $n = 6$)} & 0.070--0.100 & 0.043--0.066 & 0.017--0.027 \\
-\multicolumn{2}{@{}l}{Learned value correction minus trajectory-informed greedy} & $+0.056$ & $+0.025$ & $+0.017$ \\
+\multicolumn{2}{@{}l}{TP-RL minus trajectory-informed greedy} & $+0.056$ & $+0.025$ & $+0.017$ \\
 \multicolumn{2}{@{}l}{\quad 95\% $t$-interval} & 0.033--0.079 & 0.020--0.029 & 0.014--0.020 \\
 \multicolumn{2}{@{}l}{Runs above ranking on announced plans} & 50 of 50 & 30 of 30 & 30 of 30 \\

@@ -28,7 +28,7 @@ spec = [("random", "Random", "none", "no"),
         ("persistence", "Persistence greedy", "none; current levels persist", "no"),
         ("static_rank", "Static ranking", "none; units ranked once by planning value", "no"),
         ("rank_announced", "Ranking on announced plans", "current levels; infrastructure announced four years ahead", "no"),
-        ("learned", "Learned value correction$^{\\dagger}$", "announced plans; correction learned in simulation", "no"),
+        ("learned", "TP-RL (this study)$^{\\dagger}$", "announced plans; correction learned in simulation", "no"),
         ("trajectory", "Trajectory-informed greedy", "true trajectories", "no"),
         ("rh_full", "Rolling horizon, full", "true trajectories", "by re-planning")]
 rows, T = [], {}
@@ -60,7 +60,7 @@ for k in cols:
 lines = []
 for r, lab, inf in [("persistence", "Persistence greedy", "current conditions"), ("static_rank", "Static ranking", "planning value, once"),
                     ("rank_announced", "Ranking on announced plans", "announced plans"),
-                    ("learned", "Learned value correction$^{\\dagger}$", "announced plans + correction"),
+                    ("learned", "TP-RL (this study)$^{\\dagger}$", "announced plans + correction"),
                     ("trajectory", "Trajectory-informed greedy", "true trajectories"),
                     ("rh_full", "Rolling horizon, full", "true trajectories + re-planning")]:
     lines.append(f"{lab} & {inf} & " + " & ".join(f"{lev[k][r]:.3f}" for k in cols) + " \\\\")
@@ -78,9 +78,9 @@ for k in cols:
                  gap_closed=float((lev[k]["learned"] - lev[k]["rank_announced"]) / (lev[k]["rh_full"] - lev[k]["rank_announced"])))
 sg = lambda x: f"$+{x:.3f}$" if x >= 0 else f"$-{abs(x):.3f}$"
 rg = lambda lo, hi: f"{lo:.3f}--{hi:.3f}" if lo >= 0 else f"${lo:.3f}$ to ${hi:.3f}$"
-lines += ["\\multicolumn{2}{@{}l}{Learned value correction minus ranking on announced plans} & " + " & ".join(sg(st[k]["d_rank"]) for k in cols) + " \\\\",
+lines += ["\\multicolumn{2}{@{}l}{TP-RL minus ranking on announced plans} & " + " & ".join(sg(st[k]["d_rank"]) for k in cols) + " \\\\",
           "\\multicolumn{2}{@{}l}{\\quad 95\\% $t$-interval ($n = 10$; $n = 6$; $n = 6$)} & " + " & ".join(rg(st[k]["lo_rank"], st[k]["hi_rank"]) for k in cols) + " \\\\",
-          "\\multicolumn{2}{@{}l}{Learned value correction minus trajectory-informed greedy} & " + " & ".join(sg(st[k]["d_traj"]) for k in cols) + " \\\\",
+          "\\multicolumn{2}{@{}l}{TP-RL minus trajectory-informed greedy} & " + " & ".join(sg(st[k]["d_traj"]) for k in cols) + " \\\\",
           "\\multicolumn{2}{@{}l}{\\quad 95\\% $t$-interval} & " + " & ".join(rg(st[k]["lo_traj"], st[k]["hi_traj"]) for k in cols) + " \\\\",
           "\\multicolumn{2}{@{}l}{Runs above ranking on announced plans} & " + " & ".join(f"{st[k]['above']} of {st[k]['runs']}" for k in cols) + " \\\\"]
 open(os.path.join(TEX, "tab_infolearn.tex"), "w").write("\n".join(lines) + "\n")

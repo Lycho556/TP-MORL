@@ -3,7 +3,7 @@ main,random,Random,0.4709760154321249
 main,persistence,Persistence greedy,0.7453534166489687
 main,static_rank,Static ranking,0.8031736390622081
 main,rank_announced,Ranking on announced plans,0.8317754835416679
-main,learned,Learned value correction,0.8861093559400434
+main,learned,TP-RL (this study),0.8861093559400434
 main,trajectory,Trajectory-informed greedy,0.8611687068634387
 main,best_year_first,Best year first (full information),0.9114884098934102
 main,rh_full,"Rolling horizon, full",0.9293131216207501
@@ -11,7 +11,7 @@ test,random,Random,0.45888545327301145
 test,persistence,Persistence greedy,0.7151503449414994
 test,static_rank,Static ranking,0.7790408530506372
 test,rank_announced,Ranking on announced plans,0.8045809133404107
-test,learned,Learned value correction,0.8899506362631314
+test,learned,TP-RL (this study),0.8899506362631314
 test,trajectory,Trajectory-informed greedy,0.8337177651676324
 test,best_year_first,Best year first (full information),0.8987953909333362
 test,rh_full,"Rolling horizon, full",0.9217616222021692
@@ -19,7 +19,7 @@ metro,random,Random,0.45972876306788285
 metro,persistence,Persistence greedy,0.8453247408337328
 metro,static_rank,Static ranking,0.8689023653834029
 metro,rank_announced,Ranking on announced plans,0.8863168054822553
-metro,learned,Learned value correction,0.9082418934389924
+metro,learned,TP-RL (this study),0.9082418934389924
 metro,trajectory,Trajectory-informed greedy,0.8911812016327274
 metro,best_year_first,Best year first (full information),0.9234434217416472
 metro,rh_full,"Rolling horizon, full",0.9361117988152268

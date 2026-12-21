@@ -2,7 +2,8 @@
 """p12_numbers.py -- the core numbers of the revised manuscript (Plan B, balanced, listing option A),
 written by code from the registered result files. Re-run after the P12 server results arrive.
 Inputs : results_p10_planB/{rules_balanced.csv, indicators_by_rule.csv, diag_ranking_summary.csv}
-         results_p11_learnfix/{formal_V3_both_s*.csv, kappa_validation.csv, pilot_summary.csv, SELECTION.json}
+         results_p12_paper/learn/formal_V3_both_s*.csv (P12 rerun of the registered test; checked equal to P11)
+         results_p11_learnfix/{kappa_validation.csv, pilot_summary.csv, SELECTION.json} (selection stage)
 Output : results_p12_paper/numbers_core.json, comparison_existing.csv, ladder.csv"""
 import glob, json, os
 import numpy as np, pandas as pd
@@ -31,8 +32,11 @@ RB = pd.read_csv(os.path.join(R, "results_p10_planB/rules_balanced.csv"))
 RB["grp"] = RB.eval_field.map(grp); RB["u"] = np.where(RB.grp == "test", RB.eval_field.str[4:], RB.listing.astype(str))
 IND = pd.read_csv(os.path.join(R, "results_p10_planB/indicators_by_rule.csv"))
 IND["grp"] = IND.field.map(grp); IND["u"] = np.where(IND.grp == "test", IND.field.str[4:], IND.listing.astype(str))
-# ---- learned (P11 registered test)
-L = pd.concat([pd.read_csv(f) for f in sorted(glob.glob(os.path.join(R, "results_p11_learnfix/formal_V3_both_s*.csv")))])
+# ---- learned: P12 rerun of the registered test (same code and seeds as P11; checked equal ratio by ratio)
+L = pd.concat([pd.read_csv(f) for f in sorted(glob.glob(os.path.join(R, "results_p12_paper/learn/formal_V3_both_s*.csv")))])
+_L11 = pd.concat([pd.read_csv(f) for f in sorted(glob.glob(os.path.join(R, "results_p11_learnfix/formal_V3_both_s*.csv")))])
+_m = L.merge(_L11, on=["seed", "kind", "scen", "listing", "rule"], suffixes=("", "_p11"))
+assert len(_m) == len(L) == len(_L11) == 800 and (_m.ratio - _m.ratio_p11).abs().max() == 0
 L["scen"] = L.scen.astype(str); L["u"] = np.where(L.kind == "test", L.scen, L.listing.astype(str))
 DG = pd.read_csv(os.path.join(R, "results_p10_planB/diag_ranking_summary.csv")).set_index("grp")
 
@@ -73,7 +77,7 @@ for g in ["main", "test", "metro"]:
                              rel=float(x.loc[uu].mean() / b.loc[uu].mean() - 1)))
     num[g] = d
     for r_, lab in [("random", "Random"), ("persistence", "Persistence greedy"), ("static_rank", "Static ranking"),
-                    ("rank_announced", "Ranking on announced plans"), ("learned", "Learned value correction"),
+                    ("rank_announced", "Ranking on announced plans"), ("learned", "TP-RL (this study)"),
                     ("trajectory", "Trajectory-informed greedy"), ("best_year_first", "Best year first (full information)"),
                     ("rh_full", "Rolling horizon, full")]:
         ladder.append(dict(field=g, rule=r_, label=lab, ratio=d[r_]))

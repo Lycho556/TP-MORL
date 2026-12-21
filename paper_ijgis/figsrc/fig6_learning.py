@@ -36,7 +36,7 @@ axa.plot(x, B.loc[order, "rank_announced"], ls="none", marker="o", ms=5, color=C
 pm = P.loc[order].mean(axis=1)
 axa.errorbar(x, pm, yerr=[pm - P.loc[order].min(axis=1), P.loc[order].max(axis=1) - pm], fmt="o", ms=5,
              color=C["rl"], ecolor=C["rl"], elinewidth=0.8, capsize=1.5,
-             label="Learned value correction")
+             label="TP-RL (this study)")
 for i, k in enumerate(order):
     axa.plot([i, i], [B.loc[k, "rank_announced"], pm[k]], color="#bbbbbb", lw=0.7, zorder=0)
 axa.set_xticks(x); axa.set_xticklabels([k.replace("field", "") for k in order])
@@ -58,6 +58,6 @@ axb.axhline(gap.mean(), color=C["trajectory"], lw=0.9, ls="--")
 axb.text(1.28, gap.mean() + 0.003, f"trajectory-informed\ngreedy, {gap.mean():+.3f}", fontsize=7, color=C["trajectory"], ha="right", va="bottom")
 axb.set_xlim(-0.35, 1.3); axb.set_xticks([])
 axb.set_ylim(-0.008, 0.14)
-axb.set_ylabel("Learned value correction\nminus ranking on announced plans")
+axb.set_ylabel("TP-RL minus ranking\non announced plans")
 axb.text(-0.3, 1.13, "b", transform=axb.transAxes, fontsize=10, fontweight="bold")
 fig.savefig(OUT + "fig6_learning.pdf"); fig.savefig(OUT + "fig6_learning.png", dpi=300)

@@ -35,7 +35,7 @@ assert len(rh) == 6 and rh.notna().all().all()
 LEV = [  # key, label, what the rule knows, colour
     ("persistence", "Persistence greedy", "current conditions only", "#E69F00"),
     ("rank_announced", "Ranking on announced plans", "infrastructure 4 years ahead", "#F0A875"),
-    ("rl", "Learned value correction", "announced plans + learned correction", "#2E7EC1"),
+    ("rl", "TP-RL (this study)", "announced plans + learned correction", "#2E7EC1"),
     ("trajectory", "Trajectory-informed greedy", "true trajectories", "#0072B2"),
     ("bestfirst", "Best year first", "true trajectories + waiting", "#7B5EA7"),
     ("rh_full", "Rolling horizon, full", "true trajectories + coordination", "#D55E00"),
@@ -49,7 +49,8 @@ for y, (k, lab, info, c) in enumerate(LEV):
     axa.plot([v.min(), v.max()], [y, y], color=c, lw=2.4, solid_capstyle="round", zorder=2)
     axa.plot(v.mean(), y, "o", ms=6, color=c, mec="black", mew=0.5, zorder=3)
     axa.text(v.max() + 0.006, y, f"{v.mean():.3f}", ha="left", va="center", fontsize=FSS)
-    axa.text(-0.03, y + 0.14, lab, transform=blend(axa), ha="right", va="center", fontsize=FS)
+    axa.text(-0.03, y + 0.14, lab, transform=blend(axa), ha="right", va="center", fontsize=FS,
+             fontweight=("bold" if k == "rl" else "normal"), color=("#2E7EC1" if k == "rl" else "black"))
     axa.text(-0.03, y - 0.24, info, transform=blend(axa), ha="right", va="center", fontsize=FSS, color="#555555")
 yr = len(LEV)
 axa.plot(1.0, yr, "D", ms=5, color="black", zorder=3)
@@ -106,7 +107,8 @@ for i, (k, lab) in enumerate(ROWS):
             axc.text(left + sh * 50, y, f"{sh * 100:.0f}", ha="center", va="center", fontsize=(FSS if sh >= 0.08 else FSS - 1.2),
                      color=("white" if col in ("#1B365D", "#C8735C", "#E58C4A") else "#1A1A1A"))
         left += sh * 100
-    axc.text(-0.03, y, lab, transform=blend(axc), ha="right", va="center", fontsize=FS)
+    axc.text(-0.03, y, lab, transform=blend(axc), ha="right", va="center", fontsize=FS,
+             fontweight=("bold" if k == "rl" else "normal"), color=("#2E7EC1" if k == "rl" else "black"))
 axc.set_xlim(0, 100); axc.set_ylim(-0.6, len(ROWS) - 0.4)
 axc.set_yticks([]); axc.spines["left"].set_visible(False)
 axc.set_xticks([0, 25, 50, 75, 100]); axc.set_xlabel("Share of the 75 selected units (%)")

@@ -153,8 +153,8 @@ arrow(mid_bc, fy, mid_bc, 13.1, c=INK, lw=1.0)
 
 # scheduling rules and output
 header_box(76.5, 10.8, 22.0, 23.0, "Rules under $K$",
-           ["greedy ranking", "rolling horizon", "  current, announced,", "  or full forecast", "learned value", "+correction"],
-           hh=4.8, step=3.0)
+           ["greedy ranking", "rolling horizon", "  current, announced,", "  or full forecast", "TP-RL (this study)"],
+           hh=4.8, step=3.5)
 ax.plot([ex1, 74.5, 74.5], [8.3, 8.3, 24.0], color=INK, lw=1.0, zorder=4, solid_capstyle="butt")
 arrow(74.5, 24.0, 76.5, 24.0, c=INK, lw=1.0)
 arrow(87.5, 10.8, 87.5, 8.8, c=INK, lw=1.0)

@@ -8,8 +8,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, "..
 TEX = os.path.join(ROOT, "paper_ijgis", "IJGIS_supplementary.tex")
 A = pd.read_csv(os.path.join(ROOT, "results_p12_paper", "ablation_summary.csv")); A = A[A.rule == "conservative_0.05"].set_index(["version", "field"])
 def sg(x):
-    return "$0$" if abs(x) < 5e-4 else f"${'+' if x > 0 else '-'}{abs(x):.3f}$"
-V = [("V0_current", "One-step target"), ("V1_wait", "Waiting target"), ("V2_metro", "Local scenarios"), ("V3_both", "Both (the paper)")]
+    return "$0.000$" if abs(x) < 5e-4 else f"${'+' if x > 0 else '-'}{abs(x):.3f}$"
+V = [("V0_current", "One-step target"), ("V1_wait", "Waiting target"), ("V2_metro", "Local scenarios"), ("V3_both", "Both (TP-RL)")]
 FL = [("test", "Test draws"), ("main", "Main field"), ("metro", "Observed metro"), ("metro_local", "Local validation")]
 rows = []
 for v, lab in V:
@@ -30,7 +30,7 @@ both elements is above ranking on announced plans ({sg(g('V3_both', 'metro'))}).
 
 \\begin{{table}}[H]
 \\centering
-\\caption{{Ablation of the learned value correction, conservative deployment
+\\caption{{Ablation of TP-RL, conservative deployment
 ($\\tau = 0.05$), $M = 20$: gain over ranking on announced plans, mean over
 draws of the five-seed mean, with its 95\\% $t$-interval. Test draws 1--10
 and local validation scenarios: listing draw 7; main and observed metro
