@@ -103,8 +103,18 @@ cu  = pd.read_csv(G + "zones_v0/candidate_units.csv")
 leg = pd.read_csv(G + "tables/class_legend.csv")
 chl = pd.read_csv(G + "zones_v0/channel_legend.csv")
 
-UA = pd.read_csv(FD + "unit_attrs.csv")
+UA = pd.read_csv(R + "results_p12_paper/figdata/unit_attrs.csv")
 chan_of = dict(zip(UA.uid, UA.channel))
+# policy conversion of the balanced valuation (Table 1): target use of every unit (scripts/p12_figdata.py)
+CV = pd.read_csv(R + "results_p12_paper/figdata/unit_conversion.csv")
+conv_of = {int(u): (int(c), t) for u, c, t in zip(CV.uid, CV.ch, CV.target)}
+CONV = {(1, "I1"): ("#8c6bb1", "P1 industrial \u2192 I1"),
+        (1, "R2"): ("#cdb8e4", "P1 industrial \u2192 R2 (station)"),
+        (2, "R1"): ("#d94801", "P2 residential \u2192 R1"),
+        (2, "R2"): ("#fdae6b", "P2 residential \u2192 R2"),
+        (3, "C"): ("#3182bd", "P3 commercial \u2192 C"),
+        (5, "I1"): ("#31a354", "P5 agricultural \u2192 I1")}
+assert set(conv_of.values()) == set(CONV) and len(conv_of) == 717
 
 # Shenzhen district GeoJSON
 gj_path = FD + "shenzhen_districts.geojson"
@@ -129,7 +139,7 @@ rgb[L0 != 255] = mpl.colors.to_rgb(BG)
 urgb = np.zeros((H, W, 4))
 for u, c in chan_of.items():
     m = uid == u
-    urgb[m] = (*mpl.colors.to_rgb(CH_COL[c]), 0.95)
+    urgb[m] = (*mpl.colors.to_rgb(CONV[conv_of[int(u)]][0]), 0.95)
 
 inside = (L0 != 255)
 
@@ -219,6 +229,9 @@ axb.annotate("", xy=(W - 10, H - 34), xytext=(W - 10, H - 16),
              arrowprops=dict(arrowstyle="-|>", lw=1.4, color="black", mutation_scale=12))
 axb.text(W - 10, H - 36, "N", ha="center", va="bottom", fontsize=9, fontweight="bold")
 axb.add_patch(Rectangle((c0 - 0.5, r0 - 0.5), S, S, fill=False, ec="black", lw=0.9))
+XY = np.load(G + "grid_100m/cell_centre_xy.npy"); X00, Y00 = XY[0, 0, 0], XY[0, 0, 1]
+ST = pd.read_csv(G + "metro/stations.csv"); ST = ST[ST.in_extent]
+axb.plot((ST.x - X00) / 100.0, (Y00 - ST.y) / 100.0, ls="none", marker="o", ms=3.2, mfc="white", mec="black", mew=0.7)
 
 # (c) zoom
 axc.imshow(rgb, interpolation="nearest")
@@ -241,10 +254,11 @@ axc.legend(handles=[Line2D([], [], color="#222222", lw=1.2, label="renewal unit 
            loc="upper left", bbox_to_anchor=(0, -0.02), frameon=False, fontsize=8)
 
 # legends
-hch = [mpatches.Patch(color=CH_COL[c], label=CH_NAME[c]) for c in [1, 2, 3, 5]]
+hch = [mpatches.Patch(fc=col, ec="#555555", lw=0.4, label=lab) for col, lab in CONV.values()]
 hch.append(mpatches.Patch(fc=BG, ec="#999999", lw=0.5, label="non-candidate land"))
-fig.legend(handles=hch, loc="upper left", bbox_to_anchor=(0.01, 0.42),
-           frameon=False, fontsize=8, title="Renewal channel",
+hch.append(Line2D([], [], ls="none", marker="o", ms=3.2, mfc="white", mec="black", mew=0.7, label="metro station"))
+fig.legend(handles=hch, loc="upper left", bbox_to_anchor=(0.005, 0.44),
+           frameon=False, fontsize=8, title="Channel \u2192 target use",
            title_fontsize=8, alignment="left", handlelength=1.2, labelspacing=0.35)
 
 for a_, l in [(axa, "a"), (axb, "b"), (axc, "c")]:

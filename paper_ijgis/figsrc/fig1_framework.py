@@ -40,6 +40,9 @@ def header_box(x, y, w, h, title, bullets, hh=5.2, tag=None, tag_c=GREEN, fs=F_K
         if b.startswith("  "):
             ax.text(x + 4.4, yy + 0.6, b.strip(), ha="left", va="center", fontsize=F_SUB, color=GREY, zorder=4)
             yy -= sub_step
+        elif b.startswith("+"):   # continuation of the bullet above, same style
+            ax.text(x + 4.5, yy + 0.6, b[1:], ha="left", va="center", fontsize=fs, color=INK, zorder=4)
+            yy -= sub_step
         else:
             ax.text(x + 1.8, yy, "–  " + b, ha="left", va="center", fontsize=fs, color=INK, zorder=4)
             yy -= step
@@ -150,8 +153,8 @@ arrow(mid_bc, fy, mid_bc, 13.1, c=INK, lw=1.0)
 
 # scheduling rules and output
 header_box(76.5, 10.8, 22.0, 23.0, "Rules under $K$",
-           ["greedy ranking", "rolling horizon", "  current, announced,", "  or full forecast", "learned policy"],
-           hh=4.8, step=3.5)
+           ["greedy ranking", "rolling horizon", "  current, announced,", "  or full forecast", "learned value", "+correction"],
+           hh=4.8, step=3.0)
 ax.plot([ex1, 74.5, 74.5], [8.3, 8.3, 24.0], color=INK, lw=1.0, zorder=4, solid_capstyle="butt")
 arrow(74.5, 24.0, 76.5, 24.0, c=INK, lw=1.0)
 arrow(87.5, 10.8, 87.5, 8.8, c=INK, lw=1.0)

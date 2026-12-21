@@ -19,7 +19,7 @@ def arr(x0, y0, x1, y1, col=DK, ls="-"):
 Y1, H1 = 40, 14
 box(1, Y1, 14, H1, "Planning support", "$P_{i,t}\\in[0,1]$\nscenario-based\nfield")
 import re as _re, os as _os2
-_AUX = _os2.path.join(_os2.path.dirname(_os2.path.abspath(__file__)), "..", "IJGIS_manuscript_EN.aux")
+_AUX = _os2.path.join(_os2.path.dirname(_os2.path.abspath(__file__)), "..", "main_labels.tex")   # labels of the current build
 _EQ = dict(_re.findall(r"\\newlabel\{(eq:[^}]+)\}\{\{([^}]*)\}", open(_AUX).read()))  # equation numbers of the paper
 box(19, Y1, 17, H1, "Listing gate", "listed in year $t$ with\nprobability $a_{i,t}$ (Eq. "+_EQ["eq:admit"]+"),\nredrawn every year", fc=GATE)
 box(40, Y1, 14, H1, "Initiation", "year $y$, chosen by\nthe rule; at most\n$K$ units per year")
@@ -38,7 +38,7 @@ box(83, Y2, 16, H2, "Lapsed", "not approved within\nthe window; baseline\nprobab
 arr(81, Y1 - 0.3, 72, Y2 + H2 + 0.3); arr(91, Y1 - 0.3, 91, Y2 + H2 + 0.3, col="#777777")
 box(40, Y2, 18, H2, "Construction", "$b_i$ = 5 years for\ndemolition and\nreconstruction (App. A.2)")
 box(19, Y2, 17, H2, "Completion", "$t_c = t_a + 1 + b_i$\n(Eq. "+_EQ["eq:ev"]+")")
-box(1, Y2, 14, H2, "Delivered value", "$\\mathrm{FL}(u_i)\\,(1+A_I I_{i,t_c})$\n$\\times\\,\\gamma^{t_c}$ (Eqs "+_EQ["eq:value"]+", "+_EQ["eq:ev"]+")", fc=VAL, ec="#2e7d32", tcol="#1b5e20")
+box(1, Y2, 14, H2, "Delivered value", "$B_i\\,(1+A_I I_{i,t_c}) + E_i$\n$\\times\\,\\gamma^{t_c}$ (Eqs "+_EQ["eq:value"]+", "+_EQ["eq:ev"]+")", fc=VAL, ec="#2e7d32", tcol="#1b5e20")
 arr(60.7, Y2 + H2 / 2, 58.3, Y2 + H2 / 2)
 arr(39.7, Y2 + H2 / 2, 36.3, Y2 + H2 / 2); arr(18.7, Y2 + H2 / 2, 15.3, Y2 + H2 / 2)
 # side input: infrastructure

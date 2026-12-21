@@ -29,7 +29,7 @@ def load_learned(versions, rule):
     out = {}
     for v in versions:
         for f in sorted(glob.glob(os.path.join(OUT, "learn", f"formal_{v}_s*_schedules.json"))):
-            seed = int(f.split("_s")[-1].split("_")[0])
+            seed = int(__import__("re").search(r"_s(\d+)_schedules\.json$", f).group(1))
             for r in json.load(open(f)):
                 if r["rule"] == rule:
                     out[(v, seed, r["kind"], str(r["scen"]), int(r["listing"]))] = {int(u): int(t) for u, t in r["init"].items()}
@@ -46,6 +46,7 @@ def key_of(name):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--versions", nargs="+", default=["V3_both"]); ap.add_argument("--rule", default="conservative_0.05")
+    ap.add_argument("--out", default=OUT)
     a = ap.parse_args(); set_profile("balanced"); t0 = time.time()
     L = load_learned(a.versions, a.rule)
     print(f"{len(L)} learned schedules loaded", flush=True)
@@ -59,6 +60,9 @@ def main():
         pi = EVM.ev_matrix(e.opp, np.ones(e.n), e.T, e.T_eval, by, S.HAZARD, tau, gamma=1.0, use_value_mult=False)
         piI = EVM.ev_matrix(InfraAtCompletion(e.opp), np.ones(e.n), e.T, e.T_eval, by, S.HAZARD, tau, gamma=1.0)
         sched = {("static_rank", "", -1): static_rank(C["env_fn"](), e.farcap * e.ncell, quota)}
+        for s_ in range(5):
+            sched[("random", "", s_)] = C["G"].run_policy(C["env_fn"](), EV, C["EVm"], "random", quota=quota,
+                                                       rng=np.random.default_rng(s_))[0]
         for tag, kind in (("persistence", "myopic"), ("trajectory", "forecast")):
             sched[(tag, "", -1)] = C["G"].run_policy(C["env_fn"](), EV, C["EVm"], kind, quota=quota, rng=np.random.default_rng(0))[0]
         sched[("rank_announced", "", -1)] = run_rolling(C["env_fn"](), lambda t: now_only(ann[t], t), C["elig"])
@@ -81,21 +85,23 @@ def main():
             r["best_year_share"] = float(np.mean([EV[x, init[x]] / EV[x, :e.T].max() for x in u if EV[x, :e.T].max() > 0])) if len(u) else np.nan
             r["late_gt5"] = float(np.mean(t - best[u] > 5)) if len(u) else np.nan
             r["early"] = float(np.mean(t - best[u] < 0)) if len(u) else np.nan
+            r["best_year_hit"] = float(np.mean(t == best[u])) if len(u) else np.nan
             rows.append(r)
             if rule != "reference":
                 d = G.decompose(EV, init, quota, C["elig"], v)
                 dec.append(dict(field=name, listing=ls, rule=rule, version=ver, seed=seed,
                                 loss_selection=d["loss_selection"], loss_timing=d["loss_timing"], reference=v))
-        names = list(sched)
+        names = [k for k in sched if k[0] != "random"]
         for i, k1 in enumerate(names):
             for k2 in names[i + 1:]:
                 s1, s2 = sched[k1], sched[k2]; com = set(s1) & set(s2)
                 ov.append(dict(field=name, listing=ls, a=k1[0], a_version=k1[1], a_seed=k1[2], b=k2[0], b_version=k2[1], b_seed=k2[2],
                                common=len(com), same_year=sum(s1[x] == s2[x] for x in com)))
         print(f"{name} ls{ls} done ({time.time()-t0:.0f}s)", flush=True)
-    pd.DataFrame(rows).to_csv(os.path.join(OUT, "indicators.csv"), index=False)
-    pd.DataFrame(dec).to_csv(os.path.join(OUT, "decomposition.csv"), index=False)
-    pd.DataFrame(ov).to_csv(os.path.join(OUT, "overlap.csv"), index=False)
+    os.makedirs(a.out, exist_ok=True)
+    pd.DataFrame(rows).to_csv(os.path.join(a.out, "indicators.csv"), index=False)
+    pd.DataFrame(dec).to_csv(os.path.join(a.out, "decomposition.csv"), index=False)
+    pd.DataFrame(ov).to_csv(os.path.join(a.out, "overlap.csv"), index=False)
 
 
 if __name__ == "__main__":

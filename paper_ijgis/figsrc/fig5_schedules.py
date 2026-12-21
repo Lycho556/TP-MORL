@@ -71,7 +71,7 @@ import matplotlib.patheffects
 import os as _os
 _ROOT = _os.path.abspath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..")) + "/"  # repository root
 R = _ROOT + ""
-FD = R + "results_figures/"
+FD = R + "results_p12_paper/figdata/"
 COL = {"random": "#8a8a8a", "static": "#E69F00", "supervised": "#CC79A7",
        "temporal": "#0072B2", "value": "#56B4E9", "rolling": "#D55E00", "optimum": "black", "rl": "#2E7EC1"}
 TIM, SEL = "#34495e", "#c9d3dd"
@@ -102,15 +102,11 @@ chl = pd.read_csv(G + "zones_v0/channel_legend.csv")
 
 UA = pd.read_csv(FD + "unit_attrs.csv")
 
-SCH = json.load(open(FD + "schedules.json"))
-# Direction C: information and coordination ladder (listing seed 7, M = 20)
-_RS = json.load(open(R + "results_p1/rolling/schedules_cluster_M20.json"))["schedules"]["rh_full"]
-_RR = pd.read_csv(R + "results_p1/rolling/rolling_results.csv")
-_rr = _RR[(_RR.infra_mode == "cluster") & (_RR.conformity) & (_RR.variant == "base")
-          & (_RR.M == 20) & (_RR.listing_seed == 7) & (_RR.rule == "rh_full")].ratio.iloc[0]
-SCH["rolling_full"] = dict(ratio=float(_rr), init={str(k): int(v) for k, v in _RS.items()})
-_RL = json.load(open(R + "results_p3_metro/rl_schedule_main_ls7_s0.json"))   # training seed 0, listing draw 7
-SCH["rl"] = dict(ratio=float(_RL["ratio"]), init=_RL["init"])
+# balanced valuation (Plan B), main field, listing draw 7: scripts/p12_figdata.py
+_S = json.load(open(FD + "schedules_main_ls7.json"))["schedules"]
+_KEY = {"static_greedy": "persistence", "temporal_greedy": "trajectory", "rolling_full": "rh_full",
+        "rl": "learned", "optimum": "reference"}   # learned: V3_both, conservative rollout, training seed 0
+SCH = {k: _S[v] for k, v in _KEY.items()}
 # (a) maps: four rules; (b) strip: the same four plus trajectory-informed greedy
 rules_map = [("static_greedy", "Persistence greedy", "static"),
              ("rl", "Learned value\ncorrection", "rl"),
@@ -300,9 +296,9 @@ for j, (k, name) in enumerate(zoom_rules):
         sc, sr = (r_.x - X00) / 100.0, (Y00 - r_.y) / 100.0
         if zc0 <= sc <= zc1 and zr0 <= sr <= zr1:
             axz.plot(sc, sr, marker="o", ms=5, mfc="white", mec="black", mew=0.9)
-            left = PINYIN.get(r_.station) == "Zhenmei"
-            axz.text(sc + (-0.8 if left else 0.6), sr + (0.0 if left else -0.6), PINYIN.get(r_.station, r_.station),
-                     fontsize=7.5, ha=("right" if left else "left"), va=("center" if left else "bottom"), color="#222222",
+            nm = PINYIN.get(r_.station, r_.station); left = nm == "Zhenmei"; upleft = nm == "Zhongda"
+            axz.text(sc + (-0.8 if left else (-0.6 if upleft else 0.6)), sr + (0.0 if left else -0.6), nm,
+                     fontsize=7.5, ha=("right" if (left or upleft) else "left"), va=("center" if left else "bottom"), color="#222222",
                      path_effects=[mpl.patheffects.withStroke(linewidth=1.8, foreground="white")])
     axz.set_xlim(zc0, zc1); axz.set_ylim(zr1, zr0)
     axz.set_xticks([]); axz.set_yticks([])

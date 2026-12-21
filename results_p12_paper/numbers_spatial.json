@@ -1,0 +1,150 @@
+{
+ "E1|none": {
+  "ref_share": 1.0,
+  "announced_greedy": 0.8317754835416679,
+  "persistence_greedy": 0.7453534166489687,
+  "rh_announced": 0.8317754835416679,
+  "rh_current": 0.7453534166489685,
+  "rh_full": 0.9293131216207501,
+  "trajectory_greedy": 0.8611687068634387,
+  "info": 0.11581529021447022,
+  "coord": 0.06814441475731138,
+  "replan_gain_mean": 1.850371707708594e-17,
+  "replan_gain_min": -1.1102230246251565e-16,
+  "replan_gain_max": 2.220446049250313e-16,
+  "replan_pos": 0,
+  "n": 6
+ },
+ "E1|cap1": {
+  "ref_share": 0.9942966174708986,
+  "announced_greedy": 0.8156126877350077,
+  "persistence_greedy": 0.7507550980544946,
+  "rh_announced": 0.8143682152968146,
+  "rh_current": 0.7506803207598182,
+  "rh_full": 0.9294171159401223,
+  "trajectory_greedy": 0.8543681349314062,
+  "info": 0.10361303687691172,
+  "coord": 0.07504898100871599,
+  "replan_gain_mean": -0.0012444724381932188,
+  "replan_gain_min": -0.017871085285160238,
+  "replan_gain_max": 0.020795225533190576,
+  "replan_pos": 3,
+  "n": 6
+ },
+ "E1|balanced": {
+  "ref_share": 0.9870182806082448,
+  "announced_greedy": 0.8268266007844968,
+  "persistence_greedy": 0.7471371859749233,
+  "rh_announced": 0.8280947037799159,
+  "rh_current": 0.7495793789628807,
+  "rh_full": 0.9272419668082814,
+  "trajectory_greedy": 0.8471144416498313,
+  "info": 0.099977255674908,
+  "coord": 0.08012752515845016,
+  "replan_gain_mean": 0.0012681029954191292,
+  "replan_gain_min": 0.00011285331143662258,
+  "replan_gain_max": 0.00577569763324981,
+  "replan_pos": 6,
+  "n": 6
+ },
+ "E1test|none": {
+  "info": 0.11856742022613287,
+  "coord": 0.08804385703453675,
+  "replan_gain_mean": -1.1102230246251566e-17,
+  "replan_pos": 0,
+  "n": 10
+ },
+ "E1test|cap1": {
+  "info": 0.12238780801954308,
+  "coord": 0.08067503244761419,
+  "replan_gain_mean": -0.0030191021935076943,
+  "replan_pos": 3,
+  "n": 10
+ },
+ "E1test|balanced": {
+  "info": 0.10549117156626495,
+  "coord": 0.09915755177411695,
+  "replan_gain_mean": 0.002680540382223473,
+  "replan_pos": 5,
+  "n": 10
+ },
+ "E1metro|none": {
+  "info": 0.04585646079899469,
+  "coord": 0.04493059718249931,
+  "replan_gain_mean": 3.700743415417188e-17,
+  "replan_pos": 0,
+  "n": 6
+ },
+ "E1metro|cap1": {
+  "info": 0.04223737605617304,
+  "coord": 0.042999359415853235,
+  "replan_gain_mean": -7.280063164527562e-07,
+  "replan_pos": 0,
+  "n": 6
+ },
+ "E1metro|balanced": {
+  "info": 0.046225623247842074,
+  "coord": 0.045867134646959816,
+  "replan_gain_mean": 0.0037534237691897454,
+  "replan_pos": 5,
+  "n": 6
+ },
+ "E2|0.1": {
+  "announced_greedy": 0.8292406165561893,
+  "announced_greedy_aware": 0.8235107783955536,
+  "persistence_greedy": 0.7433159671799654,
+  "persistence_greedy_aware": 0.7434927726233513,
+  "rh_announced": 0.8292406165561892,
+  "rh_full": 0.9277212807075225,
+  "trajectory_greedy": 0.8615265400806216,
+  "trajectory_greedy_aware": 0.8635409270828353,
+  "spatial_coord": 0.0022296866872166,
+  "adjacent_best": 7,
+  "restart_spread": 0.0,
+  "info": 0.11821057290065629,
+  "coord": 0.06619474062690082
+ },
+ "E2|0.25": {
+  "announced_greedy": 0.8190552396576485,
+  "announced_greedy_aware": 0.8218358596461942,
+  "persistence_greedy": 0.734531754388635,
+  "persistence_greedy_aware": 0.7371970654092768,
+  "rh_announced": 0.8190552396576485,
+  "rh_full": 0.9181586483769695,
+  "trajectory_greedy": 0.8553505639261282,
+  "trajectory_greedy_aware": 0.8607602423060491,
+  "spatial_coord": 0.013276798341602,
+  "adjacent_best": 11,
+  "restart_spread": 0.004473581647696229,
+  "info": 0.1208188095374932,
+  "coord": 0.0628080844508412
+ },
+ "E2|0.5": {
+  "announced_greedy": 0.7870721910296753,
+  "announced_greedy_aware": 0.7998943573142109,
+  "persistence_greedy": 0.7064005189959374,
+  "persistence_greedy_aware": 0.7148899250394778,
+  "rh_announced": 0.7870721910296753,
+  "rh_full": 0.8852271667893113,
+  "trajectory_greedy": 0.8289748819293982,
+  "trajectory_greedy_aware": 0.8386375093745362,
+  "spatial_coord": 0.049880644482324,
+  "adjacent_best": 26,
+  "restart_spread": 0.012538114775766473,
+  "info": 0.12257436293346075,
+  "coord": 0.056252284859913106
+ },
+ "E2_adjacent_additive": 2,
+ "E2test|0.5": {
+  "sc_mean": 0.039732150047036154,
+  "sc_min": 0.0194350182117745,
+  "sc_max": 0.0644397941185845,
+  "n": 10
+ },
+ "E2metro|0.5": {
+  "sc_mean": 0.0561167200087064,
+  "sc_min": 0.0561167200087064,
+  "sc_max": 0.0561167200087064,
+  "n": 1
+ }
+}

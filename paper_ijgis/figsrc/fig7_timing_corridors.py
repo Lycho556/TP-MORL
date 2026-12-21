@@ -1,5 +1,5 @@
 # Figure 7 — where starting now is the best year (observed metro field vs scenario placebo).
-# Data: results_p2/timing_stake_units.csv (scripts/p3_timing_space_metro.py), metro/stations.csv.
+# Data: results_p12_paper/rules/results_p2/timing_stake_units.csv (scripts/p3_timing_space_metro.py), metro/stations.csv.
 import os
 import numpy as np, pandas as pd, matplotlib as mpl, matplotlib.pyplot as plt
 from matplotlib.patches import Circle, Patch
@@ -11,7 +11,7 @@ mpl.rcParams.update({"font.family": "sans-serif", "font.size": 8, "axes.labelsiz
                      "axes.spines.top": False, "axes.spines.right": False, "legend.frameon": False,
                      "savefig.dpi": 300, "savefig.bbox": "tight", "pdf.fonttype": 42})
 NOW, LATER, BG, CAND = "#D9822B", "#3C5A7D", "#F2F4F7", "#D9DDE3"
-U = pd.read_csv(R + "results_p2/timing_stake_units.csv")
+U = pd.read_csv(R + "results_p12_paper/rules/results_p2/timing_stake_units.csv")   # balanced valuation (Plan B)
 uidr = np.load(G + "zones_v0/unit_id.npy"); L0 = np.load(G + "grid_100m/L0_class.npy")
 XY = np.load(G + "grid_100m/cell_centre_xy.npy"); X00, Y00 = XY[0, 0, 0], XY[0, 0, 1]
 ST = pd.read_csv(G + "metro/stations.csv"); ST = ST[ST.in_extent]

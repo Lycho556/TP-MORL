@@ -380,7 +380,7 @@ def main():
     # ---------------- E2 ----------------
     rows, sched = [], {}
     for beta in BETAS:
-        bon_true = spill_bonus(nbr, beta, EV)
+        bon_true = spill_bonus(nbr, beta)   # P12: EV was passed as delta (unused below)
         start = solve_assignment(EV * elig[:, None], list(range(T)))
         if beta > 0:
             ref_plan, v_ref = local_search(EV, start, edges, nbr, beta, elig, T,
@@ -393,7 +393,7 @@ def main():
             for name, tf in tab.items():
                 runs[name + "_greedy"] = run(mk(), greedy_chooser(tf), T)[0]
                 if beta > 0:
-                    runs[name + "_greedy_aware"] = run(mk(), greedy_chooser(tf, bonus=spill_bonus(nbr, beta, EV)), T)[0]
+                    runs[name + "_greedy_aware"] = run(mk(), greedy_chooser(tf, bonus=spill_bonus(nbr, beta)), T)[0]   # P12: EV was passed as delta
             runs["rh_announced"] = run(mk(), rolling_chooser(rtab["rh_announced"], T, elig), T)[0]
             runs["rh_full"] = run(mk(), rolling_chooser(rtab["rh_full"], T, elig), T)[0]
             if beta > 0:

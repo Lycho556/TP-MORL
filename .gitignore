@@ -61,3 +61,4 @@ results_p9_usevalue/models_*/
 .cache/
 results_p11_learnfix_smoke/
 results_p12_paper_smoke/
+results_p12_paper/_pages/

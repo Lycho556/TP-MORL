@@ -1,0 +1,101 @@
+field,info,use,ratio
+1,announced (rule in paper),rank,0.813217983717295
+1,announced (rule in paper),rolling,0.813217983717295
+1,"+ true P/B/C, announced infra",rank,0.8092454637928439
+1,"+ true P/B/C, announced infra",rolling,0.8659615172260554
+1,"frozen P/B/C, + true infra",rank,0.8322812534809737
+1,"frozen P/B/C, + true infra",rolling,0.9235678978108045
+1,true P/B/C and true infra,rank,0.8326456069017814
+1,true P/B/C and true infra,rolling,0.9481034252616525
+1,true EV table (check),rank,0.8326456069017814
+1,true EV table (check),rolling,0.9481034252616525
+2,announced (rule in paper),rank,0.8107532105810769
+2,announced (rule in paper),rolling,0.8107532105810769
+2,"+ true P/B/C, announced infra",rank,0.8099088576839747
+2,"+ true P/B/C, announced infra",rolling,0.8259190829106146
+2,"frozen P/B/C, + true infra",rank,0.840883540969731
+2,"frozen P/B/C, + true infra",rolling,0.8909487694261737
+2,true P/B/C and true infra,rank,0.841549560372678
+2,true P/B/C and true infra,rolling,0.9141153232845102
+2,true EV table (check),rank,0.841549560372678
+2,true EV table (check),rolling,0.9141153232845102
+3,announced (rule in paper),rank,0.789501860839878
+3,announced (rule in paper),rolling,0.789501860839878
+3,"+ true P/B/C, announced infra",rank,0.7852581390694415
+3,"+ true P/B/C, announced infra",rolling,0.8261914738682862
+3,"frozen P/B/C, + true infra",rank,0.8380771365218933
+3,"frozen P/B/C, + true infra",rolling,0.8660383055935958
+3,true P/B/C and true infra,rank,0.8419926824777617
+3,true P/B/C and true infra,rolling,0.9213092490908844
+3,true EV table (check),rank,0.8419926824777617
+3,true EV table (check),rolling,0.9213092490908844
+4,announced (rule in paper),rank,0.7824381312266345
+4,announced (rule in paper),rolling,0.7824381312266345
+4,"+ true P/B/C, announced infra",rank,0.7588602278628057
+4,"+ true P/B/C, announced infra",rolling,0.8231924601810766
+4,"frozen P/B/C, + true infra",rank,0.7716274414660718
+4,"frozen P/B/C, + true infra",rolling,0.8776769601371142
+4,true P/B/C and true infra,rank,0.7700559178620224
+4,true P/B/C and true infra,rolling,0.924723366572567
+4,true EV table (check),rank,0.7700559178620224
+4,true EV table (check),rolling,0.924723366572567
+5,announced (rule in paper),rank,0.78995277614074
+5,announced (rule in paper),rolling,0.78995277614074
+5,"+ true P/B/C, announced infra",rank,0.8073006401524405
+5,"+ true P/B/C, announced infra",rolling,0.8075765719193965
+5,"frozen P/B/C, + true infra",rank,0.8372904498416474
+5,"frozen P/B/C, + true infra",rolling,0.8866129726004213
+5,true P/B/C and true infra,rank,0.8413264745287115
+5,true P/B/C and true infra,rolling,0.9135617390310997
+5,true EV table (check),rank,0.8413264745287115
+5,true EV table (check),rolling,0.9135617390310997
+6,announced (rule in paper),rank,0.8306867306318283
+6,announced (rule in paper),rolling,0.8306867306318283
+6,"+ true P/B/C, announced infra",rank,0.8246030961998982
+6,"+ true P/B/C, announced infra",rolling,0.8503526438325828
+6,"frozen P/B/C, + true infra",rank,0.8312877315176856
+6,"frozen P/B/C, + true infra",rolling,0.8945904751742968
+6,true P/B/C and true infra,rank,0.831418199198975
+6,true P/B/C and true infra,rolling,0.9212099687931404
+6,true EV table (check),rank,0.831418199198975
+6,true EV table (check),rolling,0.9212099687931404
+7,announced (rule in paper),rank,0.7718012548761479
+7,announced (rule in paper),rolling,0.7718012548761479
+7,"+ true P/B/C, announced infra",rank,0.7456530859688155
+7,"+ true P/B/C, announced infra",rolling,0.8141982502166436
+7,"frozen P/B/C, + true infra",rank,0.8179226658536821
+7,"frozen P/B/C, + true infra",rolling,0.8573116012764032
+7,true P/B/C and true infra,rank,0.8080033141749814
+7,true P/B/C and true infra,rolling,0.9254492908656952
+7,true EV table (check),rank,0.8080033141749814
+7,true EV table (check),rolling,0.9254492908656952
+8,announced (rule in paper),rank,0.8075480688815233
+8,announced (rule in paper),rolling,0.8075480688815233
+8,"+ true P/B/C, announced infra",rank,0.7775019254866334
+8,"+ true P/B/C, announced infra",rolling,0.7904739753662128
+8,"frozen P/B/C, + true infra",rank,0.8571863551638846
+8,"frozen P/B/C, + true infra",rolling,0.8848359617076256
+8,true P/B/C and true infra,rank,0.8492683965085034
+8,true P/B/C and true infra,rolling,0.9212560496430526
+8,true EV table (check),rank,0.8492683965085034
+8,true EV table (check),rolling,0.9212560496430526
+9,announced (rule in paper),rank,0.87109828456785
+9,announced (rule in paper),rolling,0.87109828456785
+9,"+ true P/B/C, announced infra",rank,0.8734287867086239
+9,"+ true P/B/C, announced infra",rolling,0.8484535622444209
+9,"frozen P/B/C, + true infra",rank,0.8979838666878989
+9,"frozen P/B/C, + true infra",rolling,0.9148962188042993
+9,true P/B/C and true infra,rank,0.8864138726438651
+9,true P/B/C and true infra,rolling,0.927005971925139
+9,true EV table (check),rank,0.8864138726438651
+9,true EV table (check),rolling,0.927005971925139
+10,announced (rule in paper),rank,0.7788108319411337
+10,announced (rule in paper),rolling,0.7788108319411337
+10,"+ true P/B/C, announced infra",rank,0.7831646488110415
+10,"+ true P/B/C, announced infra",rolling,0.7704157904668666
+10,"frozen P/B/C, + true infra",rank,0.8457196266953001
+10,"frozen P/B/C, + true infra",rolling,0.8823669105599605
+10,true P/B/C and true infra,rank,0.8345036270070444
+10,true P/B/C and true infra,rolling,0.9008818375539509
+10,true EV table (check),rank,0.8345036270070444
+10,true EV table (check),rolling,0.9008818375539509

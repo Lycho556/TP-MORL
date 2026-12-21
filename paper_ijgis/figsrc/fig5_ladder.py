@@ -2,8 +2,8 @@
 # (a) ratio to the reference schedule per information level, six listing draws (M = 20);
 # (b) selection- and timing-related loss of the same rules (Equation decomp);
 # (b) initiation year relative to each unit's best year, listing draw 7 (as in Figure 4).
-# Data: results_p1/rolling/rolling_results.csv, results_p1/tables/main_M20.csv,
-#       results_p1/rolling/schedules_cluster_M20.json, results_figures/{schedules.json, ev_table_main.npy}.
+# Data (balanced valuation): results_p12_paper/indicators.csv, results_p10_planB/diag_ranking_balanced.csv,
+#       results_p12_paper/figdata/{schedules_main_ls7.json, ev_table_main.npy}.
 # Drawn at the 34 pc text width (5.65 in): font sizes are final printed sizes.
 import json
 import os as _os
@@ -21,29 +21,28 @@ mpl.rcParams.update({
     "axes.spines.top": False, "axes.spines.right": False, "legend.frameon": False,
     "savefig.dpi": 300, "pdf.fonttype": 42, "ps.fonttype": 42,
 })
-RH = pd.read_csv(R + "results_p1/rolling/rolling_results.csv")
-rh = RH[(RH.infra_mode == "cluster") & (RH.conformity) & (RH.variant == "base") & (RH.M == 20)] \
-    .pivot_table(index="listing_seed", columns="rule", values="ratio")
-T3 = pd.read_csv(R + "results_p1/tables/main_M20.csv", index_col=0)
-assert np.allclose(rh.rh_current, rh.persistence)
-# reinforcement learning (this study): trained on twenty other scenario draws, five seeds x six listing draws
-import glob as _glob
-_RL = pd.concat([pd.read_csv(f) for f in sorted(_glob.glob(R + "results_p3_metro/main_s*.csv"))])
-_RL = _RL[_RL.rule == "residual_one_step"]
-rh["rl"] = _RL.groupby("listing_seed").ratio.mean().reindex(rh.index)
-T3.loc["rl", "l_tim"] = _RL.loss_timing.mean(); T3.loc["rl", "l_sel"] = _RL.loss_selection.mean()
-assert rh["rl"].notna().all()
+# balanced valuation (Plan B), main field, six listing draws: rules and the learned value correction
+# (V3_both, conservative rollout, mean of five training seeds; scripts/p12_learned_indicators.py), and
+# best year first with full information (scripts/p10_diag_ranking.py)
+_I = pd.read_csv(R + "results_p12_paper/indicators.csv"); _I = _I[_I.field == "main"]
+rh = _I[_I.rule.isin(["persistence", "rank_announced", "trajectory", "rh_full"])].pivot_table(
+    index="listing", columns="rule", values="ratio")
+rh["rl"] = _I[(_I.rule == "learned") & (_I.version == "V3_both")].groupby("listing").ratio.mean()
+_D = pd.read_csv(R + "results_p10_planB/diag_ranking_balanced.csv")
+rh["bestfirst"] = _D[(_D.eval_field == "main") & (_D.rule == "best_year_first")].set_index("listing").ratio
+assert len(rh) == 6 and rh.notna().all().all()
 
 LEV = [  # key, label, what the rule knows, colour
     ("persistence", "Persistence greedy", "current conditions only", "#E69F00"),
-    ("rh_announced", "Ranking on announced plans", "infrastructure 4 years ahead", "#F0A875"),
+    ("rank_announced", "Ranking on announced plans", "infrastructure 4 years ahead", "#F0A875"),
     ("rl", "Learned value correction", "announced plans + learned correction", "#2E7EC1"),
     ("trajectory", "Trajectory-informed greedy", "true trajectories", "#0072B2"),
+    ("bestfirst", "Best year first", "true trajectories + waiting", "#7B5EA7"),
     ("rh_full", "Rolling horizon, full", "true trajectories + coordination", "#D55E00"),
 ]
-fig = plt.figure(figsize=(5.65, 5.2))
-axa = fig.add_axes([0.335, 0.575, 0.63, 0.37])
-axc = fig.add_axes([0.335, 0.075, 0.63, 0.265])
+fig = plt.figure(figsize=(5.65, 5.9))
+axa = fig.add_axes([0.335, 0.545, 0.63, 0.40])
+axc = fig.add_axes([0.335, 0.065, 0.63, 0.285])
 blend = lambda ax: mpl.transforms.blended_transform_factory(ax.transAxes, ax.transData)
 for y, (k, lab, info, c) in enumerate(LEV):
     v = rh[k].values
@@ -59,9 +58,9 @@ axa.text(-0.03, yr + 0.14, "Reference schedule", transform=blend(axa), ha="right
 axa.text(-0.03, yr - 0.24, "exact maximum of the table", transform=blend(axa), ha="right", va="center",
          fontsize=FSS, color="#555555")
 m = {k: rh[k].mean() for k, *_ in LEV}
-steps = [(0, 1, m["rh_announced"] - m["persistence"], "announced"),
-         (1, 3, m["trajectory"] - m["rh_announced"], "full trajectories\n(ranking to trajectory-informed)"),
-         (3, 4, m["rh_full"] - m["trajectory"], "coordination")]
+steps = [(0, 1, m["rank_announced"] - m["persistence"], "announced"),
+         (1, 3, m["trajectory"] - m["rank_announced"], "full trajectories\n(ranking to trajectory-informed)"),
+         (3, 5, m["rh_full"] - m["trajectory"], "coordination")]
 xm = 0.708
 for y0, y1, d, txt in steps:
     axa.annotate("", xy=(xm, y1 - 0.14), xytext=(xm, y0 + 0.14),
@@ -69,8 +68,11 @@ for y0, y1, d, txt in steps:
     axa.text(xm + 0.005, (y0 + y1) / 2 + (0.5 if y1 - y0 > 1 else 0), f"+{d:.3f} {txt}", ha="left", va="center", fontsize=FS + 0.5, color="#222222", linespacing=1.0,
              fontweight="bold")
 _yrl = [k for k, *_ in LEV].index("rl")
-axa.text(0.775, _yrl - 0.42, f"+{m['rl'] - m['rh_announced']:.3f} over announced plans",
+axa.text(0.775, _yrl - 0.42, f"+{m['rl'] - m['rank_announced']:.3f} over announced plans",
          ha="left", va="center", fontsize=FSS, color="#2E7EC1", fontweight="bold")
+_ybf = [k for k, *_ in LEV].index("bestfirst")
+axa.text(0.775, _ybf - 0.42, f"{(m['bestfirst'] - m['trajectory']) / (m['rh_full'] - m['trajectory']):.0%} of coordination by waiting",
+         ha="left", va="center", fontsize=FSS, color="#7B5EA7", fontweight="bold")
 axa.set_xlim(0.70, 1.02); axa.set_ylim(-0.6, len(LEV) + 0.6)
 axa.set_xticks([0.7, 0.8, 0.9, 1.0]); axa.set_yticks([])
 axa.spines["left"].set_visible(False)
@@ -81,12 +83,12 @@ fig.text(0.04, 0.975, "Value of timing rises with what the rule knows", fontsize
 # (former panel b, loss decomposition, removed: the values are in Table 3)
 
 # (b) initiation year relative to each unit's best year, listing draw 7
-EVT = np.load(R + "results_figures/ev_table_main.npy"); bidx = EVT.argmax(1)
-RS = json.load(open(R + "results_p1/rolling/schedules_cluster_M20.json"))["schedules"]
-SJ = json.load(open(R + "results_figures/schedules.json"))
-SCH = {k: {int(u): int(t) for u, t in RS[k].items()} for k, *_ in LEV if k != "rl"}
-SCH["rl"] = {int(u): int(t) for u, t in json.load(open(R + "results_p3_metro/rl_schedule_main_ls7_s0.json"))["init"].items()}
-SCH["optimum"] = {int(u): int(t) for u, t in SJ["optimum"]["init"].items()}
+FD = R + "results_p12_paper/figdata/"   # scripts/p12_figdata.py; learned: training seed 0
+EVT = np.load(FD + "ev_table_main.npy"); bidx = EVT[:, :25].argmax(1)
+_S = json.load(open(FD + "schedules_main_ls7.json"))["schedules"]
+_MAP = {"persistence": "persistence", "rank_announced": "rank_announced", "rl": "learned", "trajectory": "trajectory",
+        "bestfirst": "best_year_first", "rh_full": "rh_full", "optimum": "reference"}
+SCH = {k: {int(u): int(t) for u, t in _S[v]["init"].items()} for k, v in _MAP.items()}
 ROWS = [(k, lab) for k, lab, *_ in LEV] + [("optimum", "Reference schedule")]
 CAT = [("early", lambda e: e < 0, "#A9B8C9"), ("best year", lambda e: e == 0, "#1B365D"),
        ("1\u20132 yr late", lambda e: (e >= 1) & (e <= 2), "#F3C79A"),
@@ -113,10 +115,10 @@ for j, (name, _, col) in enumerate(CAT):
     axc.add_patch(mpl.patches.Rectangle((xx, 1.06), 0.022, 0.07, transform=axc.transAxes, fc=col, ec="none",
                                         clip_on=False))
     axc.text(xx + 0.03, 1.095, name, transform=axc.transAxes, fontsize=FSS, va="center", ha="left")
-fig.text(0.005, 0.425, "b", fontsize=9, fontweight="bold", va="center")
-fig.text(0.04, 0.425, "Initiation year relative to each unit's best year (listing draw 7)", fontsize=FS,
+fig.text(0.005, 0.41, "b", fontsize=9, fontweight="bold", va="center")
+fig.text(0.04, 0.41, "Initiation year relative to each unit's best year (listing draw 7)", fontsize=FS,
          fontweight="bold", va="center")
 json.dump({k: dict(zip([c[0] for c in CAT], v)) for k, v in shares.items()},
-          open(R + "results_figures/fig5_start_offsets_ls7.json", "w"), indent=1)
+          open(FD + "fig5_start_offsets_ls7.json", "w"), indent=1)
 fig.savefig(OUT + "fig5_ladder.pdf")
 fig.savefig(OUT + "fig5_ladder.png", dpi=300)
